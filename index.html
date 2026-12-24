@@ -553,13 +553,23 @@
       }
 
       .flag-svg {
-        width: 22px;
-        height: 15px;
+        width: 24px;
+        height: 16px;
+        box-sizing: content-box;
         border-radius: 3px;
-        border: 1px solid rgba(0, 0, 0, 0.12);
+        border: 1px solid rgba(128, 128, 128, 0.25);
         flex-shrink: 0;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
         overflow: hidden;
+      }
+
+      .flag-svg svg {
+        display: block;
+        width: 100%;
+        height: 100%;
       }
 
       .source-name {
