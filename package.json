@@ -1,0 +1,15 @@
+{
+  "name": "global-public-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "公共媒體世界報｜Global Public Daily — 每日自動抓取全球公共媒體 RSS 並以 Gemini 產生繁體中文深度導讀",
+  "scripts": {
+    "check-rss": "node scripts/check-rss.mjs",
+    "update": "node scripts/update-news.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "rss-parser": "^3.13.0"
+  }
+}

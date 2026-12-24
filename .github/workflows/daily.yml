@@ -1,0 +1,46 @@
+name: Daily Public Media Briefing
+
+on:
+  schedule:
+    # 每天早上 06:00（日本時間 JST / UTC+9）= UTC 21:00
+    # 若想改成台灣時間 06:00（UTC+8），請將下方 21 改為 22
+    - cron: '0 21 * * *'
+  workflow_dispatch: # 支援隨時在 GitHub Actions 頁面手動點擊「Run workflow」立即測試
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Fetch RSS & generate today.json with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run update
+
+      - name: Commit and push updated today.json
+        run: |
+          if git diff --quiet today.json; then
+            echo "today.json 沒有變更，略過提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add today.json
+          git commit -m "chore(daily): 更新今日公共媒體世界報 ($(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M JST'))"
+          git push

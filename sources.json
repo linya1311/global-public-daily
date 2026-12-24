@@ -1,0 +1,227 @@
+{
+  "editionTitle": "公共媒體世界報",
+  "editionSubtitle": "Global Public Daily",
+  "updateHourJST": 6,
+  "sources": [
+    {
+      "id": "jp",
+      "country": "日本",
+      "code": "JP",
+      "region": "亞太",
+      "source": "NHK ニュース",
+      "lang": "日文",
+      "rss": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+      "siteUrl": "https://www3.nhk.or.jp/news/",
+      "enabled": true
+    },
+    {
+      "id": "tw",
+      "country": "台灣",
+      "code": "TW",
+      "region": "亞太",
+      "source": "公視新聞網 PTS",
+      "lang": "繁體中文",
+      "rss": "https://news.pts.org.tw/xml/newsfeed.xml",
+      "siteUrl": "https://news.pts.org.tw/",
+      "enabled": true
+    },
+    {
+      "id": "kr",
+      "country": "韓國",
+      "code": "KR",
+      "region": "亞太",
+      "source": "韓聯社 Yonhap",
+      "lang": "英文",
+      "rss": "https://en.yna.co.kr/RSS/news.xml",
+      "siteUrl": "https://en.yna.co.kr/",
+      "enabled": true
+    },
+    {
+      "id": "au",
+      "country": "澳洲",
+      "code": "AU",
+      "region": "亞太",
+      "source": "ABC News",
+      "lang": "英文",
+      "rss": "https://www.abc.net.au/news/feed/51120/rss.xml",
+      "siteUrl": "https://www.abc.net.au/news",
+      "enabled": true
+    },
+    {
+      "id": "nz",
+      "country": "紐西蘭",
+      "code": "NZ",
+      "region": "亞太",
+      "source": "RNZ News",
+      "lang": "英文",
+      "rss": "https://www.rnz.co.nz/rss/national.xml",
+      "siteUrl": "https://www.rnz.co.nz/news",
+      "enabled": true
+    },
+    {
+      "id": "sg",
+      "country": "新加坡",
+      "code": "SG",
+      "region": "亞太",
+      "source": "CNA 亞洲新聞台",
+      "lang": "英文",
+      "rss": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+      "siteUrl": "https://www.channelnewsasia.com/",
+      "enabled": true
+    },
+    {
+      "id": "gb",
+      "country": "英國",
+      "code": "GB",
+      "region": "歐洲",
+      "source": "BBC News (UK)",
+      "lang": "英文",
+      "rss": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+      "siteUrl": "https://www.bbc.com/news/uk",
+      "enabled": true
+    },
+    {
+      "id": "de",
+      "country": "德國",
+      "code": "DE",
+      "region": "歐洲",
+      "source": "ARD Tagesschau",
+      "lang": "德文",
+      "rss": "https://www.tagesschau.de/infoservices/alle-meldungen-100~rss2.xml",
+      "siteUrl": "https://www.tagesschau.de/",
+      "enabled": true
+    },
+    {
+      "id": "fr",
+      "country": "法國",
+      "code": "FR",
+      "region": "歐洲",
+      "source": "France 24",
+      "lang": "英文",
+      "rss": "https://www.france24.com/en/france/rss",
+      "siteUrl": "https://www.france24.com/en/france/",
+      "enabled": true
+    },
+    {
+      "id": "ch",
+      "country": "瑞士",
+      "code": "CH",
+      "region": "歐洲",
+      "source": "SWI swissinfo.ch",
+      "lang": "英文",
+      "rss": "https://www.swissinfo.ch/eng/rss",
+      "siteUrl": "https://www.swissinfo.ch/eng/",
+      "enabled": true
+    },
+    {
+      "id": "nl",
+      "country": "荷蘭",
+      "code": "NL",
+      "region": "歐洲",
+      "source": "NOS Nieuws",
+      "lang": "荷蘭文",
+      "rss": "https://feeds.nos.nl/nosnieuwsbinnenland",
+      "siteUrl": "https://nos.nl/",
+      "enabled": true
+    },
+    {
+      "id": "se",
+      "country": "瑞典",
+      "code": "SE",
+      "region": "歐洲",
+      "source": "SVT Nyheter",
+      "lang": "瑞典文",
+      "rss": "https://www.svt.se/nyheter/rss.xml",
+      "siteUrl": "https://www.svt.se/nyheter/",
+      "enabled": true
+    },
+    {
+      "id": "no",
+      "country": "挪威",
+      "code": "NO",
+      "region": "歐洲",
+      "source": "NRK Nyheter",
+      "lang": "挪威文",
+      "rss": "https://www.nrk.no/norge/toppsaker.rss",
+      "siteUrl": "https://www.nrk.no/",
+      "enabled": true
+    },
+    {
+      "id": "fi",
+      "country": "芬蘭",
+      "code": "FI",
+      "region": "歐洲",
+      "source": "Yle News",
+      "lang": "英文",
+      "rss": "https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS",
+      "siteUrl": "https://yle.fi/news",
+      "enabled": true
+    },
+    {
+      "id": "dk",
+      "country": "丹麥",
+      "code": "DK",
+      "region": "歐洲",
+      "source": "DR Nyheder",
+      "lang": "丹麥文",
+      "rss": "https://www.dr.dk/nyheder/service/feeds/indland",
+      "siteUrl": "https://www.dr.dk/nyheder",
+      "enabled": true
+    },
+    {
+      "id": "ie",
+      "country": "愛爾蘭",
+      "code": "IE",
+      "region": "歐洲",
+      "source": "RTÉ News",
+      "lang": "英文",
+      "rss": "https://www.rte.ie/feeds/rss/?index=/news/ireland/",
+      "siteUrl": "https://www.rte.ie/news/",
+      "enabled": true
+    },
+    {
+      "id": "es",
+      "country": "西班牙",
+      "code": "ES",
+      "region": "歐洲",
+      "source": "RTVE Noticias",
+      "lang": "西班牙文",
+      "rss": "https://api2.rtve.es/rss/temas_noticias.xml",
+      "siteUrl": "https://www.rtve.es/noticias/",
+      "enabled": true
+    },
+    {
+      "id": "us",
+      "country": "美國",
+      "code": "US",
+      "region": "美洲",
+      "source": "NPR News",
+      "lang": "英文",
+      "rss": "https://feeds.npr.org/1001/rss.xml",
+      "siteUrl": "https://www.npr.org/sections/news/",
+      "enabled": true
+    },
+    {
+      "id": "ca",
+      "country": "加拿大",
+      "code": "CA",
+      "region": "美洲",
+      "source": "CBC News",
+      "lang": "英文",
+      "rss": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+      "siteUrl": "https://www.cbc.ca/news",
+      "enabled": true
+    },
+    {
+      "id": "za",
+      "country": "南非",
+      "code": "ZA",
+      "region": "中東與非洲",
+      "source": "SABC News",
+      "lang": "英文",
+      "rss": "https://www.sabcnews.com/sabcnews/feed/",
+      "siteUrl": "https://www.sabcnews.com/",
+      "enabled": true
+    }
+  ]
+}
