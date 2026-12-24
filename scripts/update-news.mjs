@@ -2,52 +2,62 @@
 /**
  * 公共媒體世界報｜每日自動更新腳本
  * 流程：
- *   1. 並發抓取 sources.json 所有啟用中的公共媒體 RSS（單站失敗自動跳過）
+ *   1. 並發抓取 sources.json 所有啟用中的公共媒體 RSS（含逾時重試與單站獨立憑證設定）
  *   2. 階段一（全球總編輯）：一次審閱各國最新標題，挑出每國 1 則最重要且不重複的國內新聞
  *   3. 階段二（分批撰寫導讀）：每批 5 國，依版權安全「事實提煉＋背景脈絡重述」格式輸出 JSON
- *   4. 驗證結構完整後，原子性覆寫 today.json（若失敗則保留舊檔，確保網站永不白屏）
+ *   4. 驗證結構完整後，原子性覆寫 today.json（若失敗則保留舊檔，確保網站不白屏）
  */
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import Parser from 'rss-parser';
-import { GoogleGenAI } from '@google/genai';
+import fs from "node:fs/promises";
+import path from "node:path";
+import Parser from "rss-parser";
+import { GoogleGenAI } from "@google/genai";
 
 const ROOT = process.cwd();
 const API_KEY = process.env.GEMINI_API_KEY;
 
 if (!API_KEY) {
-  console.error('❌ 找不到環境變數 GEMINI_API_KEY。請在 GitHub Repository Secrets 或本機環境設定。');
+  console.error(
+    "❌ 找不到環境變數 GEMINI_API_KEY。請在 GitHub Repository Secrets 或本機環境設定。",
+  );
   process.exit(1);
 }
 
-// 預設使用免費層模型，若環境變數指定 GEMINI_MODEL 則優先採用；遇模型退役或 404 自動往下備援
+// 預設優先順序：環境變數 GEMINI_MODEL > 3.8-flash > 3.5-flash-lite > 2.5-flash
 const MODEL_CANDIDATES = [
   process.env.GEMINI_MODEL?.trim(),
-  'gemini-3.8-flash',
-  'gemini-3.5-flash-lite',
-  'gemini-2.5-flash',
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-2.5-flash",
 ].filter((v, i, arr) => Boolean(v) && arr.indexOf(v) === i);
 
 const MAX_CANDIDATES_PER_SOURCE = 12;
+const RSS_TIMEOUT_MS = 25000;
+const RSS_MAX_ATTEMPTS = 2;
 const BATCH_SIZE = 5;
-const BATCH_DELAY_MS = 12000; // 每批間隔 12 秒，溫和避開免費層每分鐘請求上限 (RPM)
+const BATCH_DELAY_MS = 12000;
 const MIN_VALID_COUNTRIES = 3;
 
+const RSS_HEADERS = {
+  "User-Agent":
+    "GlobalPublicDailyBot/1.0 (+https://github.com/linya1311/global-public-daily)",
+  Accept: "application/rss+xml, application/xml, text/xml, */*",
+};
+
 const ai = new GoogleGenAI({ apiKey: API_KEY });
-const rssParser = new Parser({
-  timeout: 15000,
-  headers: {
-    'User-Agent': 'GlobalPublicDailyBot/1.0 (+https://github.com/)',
-    Accept: 'application/rss+xml, application/xml, text/xml, */*',
-  },
+const rssParser = new Parser({ timeout: RSS_TIMEOUT_MS, headers: RSS_HEADERS });
+// 僅給 sources.json 中明確標記 "allowIncompleteCert": true 的單一公開來源使用
+const insecureRssParser = new Parser({
+  timeout: RSS_TIMEOUT_MS,
+  headers: RSS_HEADERS,
+  requestOptions: { rejectUnauthorized: false },
 });
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function cleanText(str = '', maxLen = 280) {
+function cleanText(str = "", maxLen = 280) {
   return String(str)
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLen);
 }
@@ -56,25 +66,23 @@ function toIsoDate(rawDate) {
   if (!rawDate) return new Date().toISOString();
   const d = new Date(rawDate);
   if (Number.isNaN(d.getTime())) return new Date().toISOString();
-  // 防止異常未來時間戳記
   const now = Date.now();
   if (d.getTime() > now + 3600_000) return new Date(now).toISOString();
   return d.toISOString();
 }
 
 function getDateLabelJST(date = new Date()) {
-  const fmt = new Intl.DateTimeFormat('zh-TW', {
-    timeZone: 'Asia/Tokyo',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    weekday: 'short',
+  const fmt = new Intl.DateTimeFormat("zh-TW", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "short",
   });
   return fmt.format(date);
 }
 
 function getNextUpdateIsoJST(updateHour = 6) {
-  // 計算下一個 JST updateHour:00 的 UTC ISO 時間
   const now = new Date();
   const jstOffsetMs = 9 * 60 * 60 * 1000;
   const jstNow = new Date(now.getTime() + jstOffsetMs);
@@ -85,8 +93,8 @@ function getNextUpdateIsoJST(updateHour = 6) {
       jstNow.getUTCDate(),
       updateHour,
       0,
-      0
-    )
+      0,
+    ),
   );
   if (nextJst.getTime() <= jstNow.getTime() + 60_000) {
     nextJst.setUTCDate(nextJst.getUTCDate() + 1);
@@ -95,23 +103,37 @@ function getNextUpdateIsoJST(updateHour = 6) {
 }
 
 function parseJsonSafely(text) {
-  if (!text) throw new Error('模型回傳空白內容');
-  const trimmed = text.trim();
-  const cleaned = trimmed
-    .replace(/^```(?:json)?\s*/i, '')
-    .replace(/\s*```$/i, '')
+  if (!text) throw new Error("模型回傳空白內容");
+  const cleaned = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
     .trim();
   return JSON.parse(cleaned);
 }
 
-let activeModel = null;
+function isTransientRssError(err) {
+  const msg = String(err?.message || err);
+  return /timed out|timeout|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up|Status code (?:429|5\d\d)/i.test(
+    msg,
+  );
+}
 
-async function callGeminiJSON(prompt, jsonSchema, label = 'API') {
-  const candidates = activeModel ? [activeModel] : MODEL_CANDIDATES;
+let activeModel = null;
+const deadModels = new Set();
+const usedModels = new Set();
+
+async function callGeminiJSON(prompt, jsonSchema, label = "API") {
+  // activeModel 只決定優先順序；若遇暫時塞車 (503/429) 仍會往下輪試其他候選模型
+  const ordered = activeModel
+    ? [activeModel, ...MODEL_CANDIDATES.filter((m) => m !== activeModel)]
+    : MODEL_CANDIDATES;
+  const candidates = ordered.filter((m) => !deadModels.has(m));
+  const maxAttempts = candidates.length === 1 ? 3 : 2;
   let lastError = null;
 
   for (const model of candidates) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         console.log(`🤖 [${label}] 呼叫模型：${model} (第 ${attempt} 次)`);
         const res = await ai.models.generateContent({
@@ -119,65 +141,93 @@ async function callGeminiJSON(prompt, jsonSchema, label = 'API') {
           contents: prompt,
           config: {
             temperature: 0.3,
-            responseMimeType: 'application/json',
+            responseMimeType: "application/json",
             responseJsonSchema: jsonSchema,
           },
         });
         const parsed = parseJsonSafely(res.text);
-        if (!activeModel) {
+        if (activeModel !== model) {
           activeModel = model;
-          console.log(`✅ 鎖定本次可用模型：${activeModel}`);
+          console.log(`✅ 目前優先使用模型：${activeModel}`);
         }
+        usedModels.add(model);
         return parsed;
       } catch (err) {
         lastError = err;
         const msg = String(err?.message || err);
-        const isNotFound = /404|not found|unsupported|deprecated|invalid model/i.test(msg);
+        const isNotFound =
+          /404|not found|unsupported|deprecated|invalid model/i.test(msg);
         const isRateLimit = /429|quota|rate|resource_exhausted/i.test(msg);
+        const isOverloaded = /503|unavailable|high demand|overloaded/i.test(
+          msg,
+        );
 
         console.warn(`⚠️ [${label}] 模型 ${model} 失敗：${msg.slice(0, 200)}`);
 
         if (isNotFound) {
-          // 該模型不可用，直接換下一個備援模型
+          deadModels.add(model);
           break;
         }
-        if (isRateLimit && attempt < 2) {
-          console.log('⏳ 觸發頻率限制，等待 20 秒後重試...');
-          await sleep(20000);
-          continue;
-        }
-        if (attempt < 2) {
-          await sleep(5000);
+        if (attempt < maxAttempts) {
+          const waitMs = isRateLimit
+            ? 20000 * attempt
+            : isOverloaded
+              ? 15000 * attempt
+              : 5000;
+          console.log(`⏳ 等待 ${waitMs / 1000} 秒後重試...`);
+          await sleep(waitMs);
         }
       }
     }
   }
 
-  throw new Error(`[${label}] 所有候選模型皆呼叫失敗：${lastError?.message || lastError}`);
+  throw new Error(
+    `[${label}] 所有候選模型皆呼叫失敗：${lastError?.message || lastError}`,
+  );
 }
 
-// 階段一：抓取所有 RSS
-async function fetchAllFeeds(sources) {
-  console.log(`📡 開始抓取 ${sources.length} 個公共媒體 RSS...`);
-  const settled = await Promise.allSettled(
-    sources.map(async (src) => {
-      const feed = await rssParser.parseURL(src.rss);
+// 階段一：抓取單一與全部 RSS
+async function fetchOneFeed(src) {
+  const parser = src.allowIncompleteCert ? insecureRssParser : rssParser;
+  let lastErr;
+  for (let attempt = 1; attempt <= RSS_MAX_ATTEMPTS; attempt++) {
+    try {
+      const feed = await parser.parseURL(src.rss);
       const items = (feed.items || [])
         .filter((it) => it.title && (it.link || it.guid))
         .slice(0, MAX_CANDIDATES_PER_SOURCE)
         .map((it, idx) => ({
           idx,
           title: cleanText(it.title, 180),
-          snippet: cleanText(it.contentSnippet || it.summary || it.content || '', 260),
+          snippet: cleanText(
+            it.contentSnippet || it.summary || it.content || "",
+            260,
+          ),
           link: (it.link || it.guid || src.siteUrl).trim(),
           publishedAt: toIsoDate(it.isoDate || it.pubDate),
         }));
 
-      if (items.length === 0) {
-        throw new Error('RSS 內容為空');
-      }
+      if (items.length === 0) throw new Error("RSS 內容為空");
       return { source: src, items };
-    })
+    } catch (err) {
+      lastErr = err;
+      if (attempt < RSS_MAX_ATTEMPTS && isTransientRssError(err)) {
+        console.log(
+          `  ⏳ [${src.code}] ${src.country} 連線暫時異常，3 秒後重試...`,
+        );
+        await sleep(3000);
+        continue;
+      }
+      break;
+    }
+  }
+  throw lastErr;
+}
+
+async function fetchAllFeeds(sources) {
+  console.log(`📡 開始抓取 ${sources.length} 個公共媒體 RSS...`);
+  const settled = await Promise.allSettled(
+    sources.map((src) => fetchOneFeed(src)),
   );
 
   const succeeded = [];
@@ -185,12 +235,21 @@ async function fetchAllFeeds(sources) {
 
   settled.forEach((res, i) => {
     const src = sources[i];
-    if (res.status === 'fulfilled') {
+    if (res.status === "fulfilled") {
       succeeded.push(res.value);
-      console.log(`  ✅ [${src.code}] ${src.country}（${src.source}）：取得 ${res.value.items.length} 則`);
+      console.log(
+        `  ✅ [${src.code}] ${src.country}（${src.source}）：取得 ${res.value.items.length} 則`,
+      );
     } else {
-      failed.push({ id: src.id, country: src.country, source: src.source, error: String(res.reason?.message || res.reason) });
-      console.warn(`  ⚠️ [${src.code}] ${src.country}（${src.source}）抓取失敗，將跳過：${res.reason?.message || res.reason}`);
+      failed.push({
+        id: src.id,
+        country: src.country,
+        source: src.source,
+        error: String(res.reason?.message || res.reason),
+      });
+      console.warn(
+        `  ⚠️ [${src.code}] ${src.country}（${src.source}）抓取失敗，將跳過：${res.reason?.message || res.reason}`,
+      );
     }
   });
 
@@ -202,28 +261,29 @@ async function selectTopStories(fetchedFeeds) {
   const digestText = fetchedFeeds
     .map(({ source, items }) => {
       const lines = items.map(
-        (it) => `  [${it.idx}] ${it.title}${it.snippet ? ` — ${it.snippet.slice(0, 120)}` : ''}`
+        (it) =>
+          `  [${it.idx}] ${it.title}${it.snippet ? ` — ${it.snippet.slice(0, 120)}` : ""}`,
       );
-      return `### countryId: ${source.id} (${source.country} / ${source.source} / ${source.lang})\n${lines.join('\n')}`;
+      return `### countryId: ${source.id} (${source.country} / ${source.source} / ${source.lang})\n${lines.join("\n")}`;
     })
-    .join('\n\n');
+    .join("\n\n");
 
   const schema = {
-    type: 'object',
+    type: "object",
     properties: {
       selections: {
-        type: 'array',
+        type: "array",
         items: {
-          type: 'object',
+          type: "object",
           properties: {
-            countryId: { type: 'string' },
-            itemIndex: { type: 'integer' },
+            countryId: { type: "string" },
+            itemIndex: { type: "integer" },
           },
-          required: ['countryId', 'itemIndex'],
+          required: ["countryId", "itemIndex"],
         },
       },
     },
-    required: ['selections'],
+    required: ["selections"],
   };
 
   const prompt = `你是「公共媒體世界報」的全球總編輯。請從以下各國公共媒體最新 RSS 清單中，為每一個國家精選「最值得今日關注的 1 則重要新聞」。
@@ -238,7 +298,7 @@ async function selectTopStories(fetchedFeeds) {
 
 ${digestText}`;
 
-  const result = await callGeminiJSON(prompt, schema, '階段一：全球選題');
+  const result = await callGeminiJSON(prompt, schema, "階段一：全球選題");
   const map = new Map();
   for (const sel of result.selections || []) {
     map.set(sel.countryId, sel.itemIndex);
@@ -247,7 +307,9 @@ ${digestText}`;
   return fetchedFeeds.map(({ source, items }) => {
     const pickedIdx = map.get(source.id);
     const picked =
-      typeof pickedIdx === 'number' && pickedIdx >= 0 && pickedIdx < items.length
+      typeof pickedIdx === "number" &&
+      pickedIdx >= 0 &&
+      pickedIdx < items.length
         ? items[pickedIdx]
         : items[0];
     return { source, picked };
@@ -257,69 +319,75 @@ ${digestText}`;
 // 階段三：分批生成版權安全的繁體中文四模組深度導讀
 async function writeBriefingsInBatches(selectedList) {
   const itemSchema = {
-    type: 'object',
+    type: "object",
     properties: {
-      id: { type: 'string' },
+      id: { type: "string" },
       category: {
-        type: 'string',
-        enum: ['政治', '經濟', '社會', '科技', '環境', '國際'],
+        type: "string",
+        enum: ["政治", "經濟", "社會", "科技", "環境", "國際"],
       },
-      readMinutes: { type: 'integer' },
-      title: { type: 'string' },
-      hook: { type: 'string' },
-      oneLiner: { type: 'string' },
-      context: {
-        type: 'array',
-        items: { type: 'string' },
-      },
+      readMinutes: { type: "integer" },
+      title: { type: "string" },
+      hook: { type: "string" },
+      oneLiner: { type: "string" },
+      context: { type: "array", items: { type: "string" } },
       glossary: {
-        type: 'array',
+        type: "array",
         items: {
-          type: 'object',
+          type: "object",
           properties: {
-            term: { type: 'string' },
-            desc: { type: 'string' },
+            term: { type: "string" },
+            desc: { type: "string" },
           },
-          required: ['term', 'desc'],
+          required: ["term", "desc"],
         },
       },
       perspectives: {
-        type: 'object',
+        type: "object",
         properties: {
-          impact: { type: 'string' },
-          pro: { type: 'string' },
-          con: { type: 'string' },
-          watchNext: { type: 'string' },
+          impact: { type: "string" },
+          pro: { type: "string" },
+          con: { type: "string" },
+          watchNext: { type: "string" },
         },
-        required: ['impact', 'pro', 'con', 'watchNext'],
+        required: ["impact", "pro", "con", "watchNext"],
       },
       qa: {
-        type: 'array',
+        type: "array",
         items: {
-          type: 'object',
+          type: "object",
           properties: {
-            q: { type: 'string' },
-            a: { type: 'string' },
+            q: { type: "string" },
+            a: { type: "string" },
           },
-          required: ['q', 'a'],
+          required: ["q", "a"],
         },
       },
     },
-    required: ['id', 'category', 'readMinutes', 'title', 'hook', 'oneLiner', 'context', 'glossary', 'perspectives', 'qa'],
+    required: [
+      "id",
+      "category",
+      "readMinutes",
+      "title",
+      "hook",
+      "oneLiner",
+      "context",
+      "glossary",
+      "perspectives",
+      "qa",
+    ],
   };
 
   const batchSchema = {
-    type: 'object',
+    type: "object",
     properties: {
-      briefings: {
-        type: 'array',
-        items: itemSchema,
-      },
+      briefings: { type: "array", items: itemSchema },
     },
-    required: ['briefings'],
+    required: ["briefings"],
   };
 
   const allItems = [];
+  const failedBriefings = [];
   const totalBatches = Math.ceil(selectedList.length / BATCH_SIZE);
 
   for (let b = 0; b < totalBatches; b++) {
@@ -331,14 +399,14 @@ async function writeBriefingsInBatches(selectedList) {
   國家: ${source.country} | 媒體: ${source.source} | 原語種: ${source.lang}
   發布時間: ${picked.publishedAt}
   原標題: ${picked.title}
-  RSS 摘要: ${picked.snippet || '(無摘要)'}`
+  RSS 摘要: ${picked.snippet || "(無摘要)"}`,
       )
-      .join('\n\n');
+      .join("\n\n");
 
     const prompt = `你是「公共媒體世界報」資深繁體中文編輯，專門替台灣與華語讀者撰寫「好讀、客觀、具備背景脈絡」的國際公共新聞導讀。
 
 【版權安全與寫作規範（務必嚴守）】
-1. 嚴禁逐句直譯原文：請只提煉客觀新聞事實，用你自己的流暢「台灣繁體中文」重新敘述，並在內文自然標註出處（例如「據 ${chunk[0]?.source?.source || '該媒體'} 報導…」）。
+1. 嚴禁逐句直譯原文：請只提煉客觀新聞事實，用你自己的流暢「台灣繁體中文」重新敘述，並在內文自然標註該筆資料的媒體名稱（例如「據該媒體報導…」）。
 2. 用字自然易讀：使用台灣慣用詞彙（例如「軟體」「網路」「晶片」「總理」），避免生硬翻譯腔；重要專有名詞可在首次出現時附註原文。
 3. 絕不捏造未在事實中出現的具體數字或引言；背景脈絡與名詞解釋請基於可靠公開常識補充，讓沒追該國時事的讀者 2 分鐘就能完全看懂。
 4. 欄位規格：
@@ -358,7 +426,11 @@ async function writeBriefingsInBatches(selectedList) {
 ${inputText}`;
 
     try {
-      const batchRes = await callGeminiJSON(prompt, batchSchema, `階段二：撰寫導讀 (${b + 1}/${totalBatches})`);
+      const batchRes = await callGeminiJSON(
+        prompt,
+        batchSchema,
+        `階段二：撰寫導讀 (${b + 1}/${totalBatches})`,
+      );
       const lookup = new Map(chunk.map((c) => [c.source.id, c]));
 
       for (const item of batchRes.briefings || []) {
@@ -378,7 +450,9 @@ ${inputText}`;
           hook: item.hook,
           oneLiner: item.oneLiner,
           context: Array.isArray(item.context) ? item.context.slice(0, 5) : [],
-          glossary: Array.isArray(item.glossary) ? item.glossary.slice(0, 4) : [],
+          glossary: Array.isArray(item.glossary)
+            ? item.glossary.slice(0, 4)
+            : [],
           perspectives: item.perspectives,
           qa: Array.isArray(item.qa) ? item.qa.slice(0, 4) : [],
           originalUrl: meta.picked.link,
@@ -386,7 +460,15 @@ ${inputText}`;
         });
       }
     } catch (err) {
-      console.error(`⚠️ 第 ${b + 1} 批導讀生成失敗，略過本批以保護其餘國家：`, err.message);
+      console.error(
+        `⚠️ 第 ${b + 1} 批導讀生成失敗，略過本批以保護其餘國家：`,
+        err.message,
+      );
+      for (const c of chunk) {
+        failedBriefings.push(
+          `${c.source.country} (${c.source.source} - 導讀生成失敗)`,
+        );
+      }
     }
 
     if (b < totalBatches - 1) {
@@ -395,57 +477,86 @@ ${inputText}`;
     }
   }
 
-  return allItems;
+  return { allItems, failedBriefings };
 }
 
 async function main() {
-  const sourcesRaw = await fs.readFile(path.join(ROOT, 'sources.json'), 'utf8');
+  const sourcesRaw = await fs.readFile(path.join(ROOT, "sources.json"), "utf8");
   const config = JSON.parse(sourcesRaw);
-  const enabledSources = (config.sources || []).filter((s) => s.enabled !== false);
+  const enabledSources = (config.sources || []).filter(
+    (s) => s.enabled !== false,
+  );
 
   if (enabledSources.length === 0) {
-    throw new Error('sources.json 中沒有任何啟用的新聞來源');
+    throw new Error("sources.json 中沒有任何啟用的新聞來源");
   }
 
   const { succeeded, failed } = await fetchAllFeeds(enabledSources);
   if (succeeded.length < MIN_VALID_COUNTRIES) {
-    throw new Error(`可用 RSS 來源僅 ${succeeded.length} 個（低於最低門檻 ${MIN_VALID_COUNTRIES}），為避免覆蓋正常頁面已中止更新。`);
+    throw new Error(
+      `可用 RSS 來源僅 ${succeeded.length} 個（低於最低門檻 ${MIN_VALID_COUNTRIES}），為避免覆蓋正常頁面已中止更新。`,
+    );
   }
 
   const selected = await selectTopStories(succeeded);
-  const generatedItems = await writeBriefingsInBatches(selected);
+  const { allItems: generatedItems, failedBriefings } =
+    await writeBriefingsInBatches(selected);
 
   if (generatedItems.length < MIN_VALID_COUNTRIES) {
-    throw new Error(`成功生成的導讀僅 ${generatedItems.length} 則，低於最低安全門檻，保留原本的 today.json。`);
+    throw new Error(
+      `成功生成的導讀僅 ${generatedItems.length} 則，低於最低安全門檻，保留原本的 today.json。`,
+    );
   }
 
-  // 依最新發布時間由新到舊排序
-  generatedItems.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+  generatedItems.sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
 
   const now = new Date();
+  const modelLabel =
+    usedModels.size > 0 ? [...usedModels].join(", ") : activeModel || "unknown";
+  const allSkipped = [
+    ...failed.map((f) => `${f.country} (${f.source})`),
+    ...failedBriefings,
+  ];
+
   const payload = {
     updatedAt: now.toISOString(),
     dateLabel: getDateLabelJST(now),
     nextUpdateAt: getNextUpdateIsoJST(config.updateHourJST ?? 6),
-    modelUsed: activeModel || 'unknown',
+    modelUsed: modelLabel,
     totalCount: generatedItems.length,
-    failedSources: failed.map((f) => `${f.country} (${f.source})`),
+    failedSources: allSkipped,
     items: generatedItems,
   };
 
-  // 原子寫入：先寫暫存檔再 rename，避免寫到一半中斷造成 JSON 損毀
-  const tmpPath = path.join(ROOT, 'today.json.tmp');
-  const finalPath = path.join(ROOT, 'today.json');
-  await fs.writeFile(tmpPath, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  const tmpPath = path.join(ROOT, "today.json.tmp");
+  const finalPath = path.join(ROOT, "today.json");
+  await fs.writeFile(tmpPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
   await fs.rename(tmpPath, finalPath);
 
-  console.log(`\n🎉 更新成功！共產出 ${generatedItems.length} 國深度導讀並寫入 today.json（使用模型：${payload.modelUsed}）。`);
-  if (failed.length > 0) {
-    console.log(`ℹ️ 本次略過 ${failed.length} 個暫時異常來源：${payload.failedSources.join('、')}`);
+  console.log(
+    `\n🎉 更新成功！共產出 ${generatedItems.length} 國深度導讀並寫入 today.json（使用模型：${modelLabel}）。`,
+  );
+  if (allSkipped.length > 0) {
+    console.log(
+      `ℹ️ 本次略過 ${allSkipped.length} 個來源：${allSkipped.join("、")}`,
+    );
   }
 }
 
-main().catch((err) => {
-  console.error('\n❌ 今日更新中止（已保留既有 today.json）：', err.message || err);
-  process.exit(1);
-});
+main()
+  .then(async () => {
+    // 稍等 200ms 確保日誌完整輸出後強制結束，避免殘留連線卡住 Actions
+    await sleep(200);
+    process.exit(0);
+  })
+  .catch(async (err) => {
+    console.error(
+      "\n❌ 今日更新中止（已保留既有 today.json）：",
+      err.message || err,
+    );
+    await sleep(200);
+    process.exit(1);
+  });

@@ -111,7 +111,7 @@
       "lang": "英文",
       "rss": "https://www.swissinfo.ch/eng/rss",
       "siteUrl": "https://www.swissinfo.ch/eng/",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "nl",
@@ -221,6 +221,7 @@
       "lang": "英文",
       "rss": "https://www.sabcnews.com/sabcnews/feed/",
       "siteUrl": "https://www.sabcnews.com/",
+      "allowIncompleteCert": true,
       "enabled": true
     }
   ]

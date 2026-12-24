@@ -1,1276 +1,1515 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant" data-theme="light" data-font="sans" data-size="md">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>公共媒體世界報｜Global Public Daily</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F7F5F0;
-      --surface: #FFFFFF;
-      --surface-soft: #F0EDE6;
-      --surface-accent: #EEF4F8;
-      --border: #E2DDD3;
-      --border-strong: #C9C2B5;
-      --ink: #1F2328;
-      --ink-body: #252A30;
-      --ink-muted: #59616B;
-      --ink-faint: #7E8691;
-      --accent: #184E77;
-      --accent-soft: rgba(24, 78, 119, 0.1);
-      --fresh: #C93B2B;
-      --fresh-soft: rgba(201, 59, 43, 0.11);
-      --pro-bg: #ECF6F0;
-      --pro-ink: #185A37;
-      --con-bg: #FDF1EE;
-      --con-ink: #8E2B1E;
-      --shadow: 0 2px 10px rgba(20, 24, 31, 0.05);
-      --shadow-lg: 0 18px 48px rgba(15, 20, 28, 0.16);
-
-      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
-      --font-kai: "LXGW WenKai TC", "BiauKai", "DFKai-SB", serif;
-
-      --body-font: var(--font-sans);
-      --heading-font: var(--font-sans);
-
-      --text-base: 17px;
-      --text-card-title: 1.24rem;
-      --text-lead-title: 1.65rem;
-      --line-height: 1.88;
-      --letter-spacing: 0.035em;
-      --radius: 14px;
-      --btn-min-h: 40px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #121519;
-      --surface: #1A1F26;
-      --surface-soft: #222933;
-      --surface-accent: #1C2B38;
-      --border: #2C3440;
-      --border-strong: #414D5E;
-      --ink: #F2F4F7;
-      --ink-body: #E2E7EE;
-      --ink-muted: #A4B0BE;
-      --ink-faint: #7D8998;
-      --accent: #6BB4E8;
-      --accent-soft: rgba(107, 180, 232, 0.14);
-      --fresh: #F26B5B;
-      --fresh-soft: rgba(242, 107, 91, 0.16);
-      --pro-bg: #152B20;
-      --pro-ink: #7FD4A3;
-      --con-bg: #311A18;
-      --con-ink: #F4978C;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    /* 字體風格 */
-    [data-font="sans"] { --body-font: var(--font-sans); --heading-font: var(--font-sans); }
-    [data-font="editorial"] { --body-font: var(--font-sans); --heading-font: var(--font-serif); }
-    [data-font="kai"] { --body-font: var(--font-kai); --heading-font: var(--font-kai); }
-
-    /* 五段字級（含長輩特大與超大模式） */
-    [data-size="sm"]  { --text-base: 15px; --text-card-title: 1.12rem; --text-lead-title: 1.48rem; --line-height: 1.8; }
-    [data-size="md"]  { --text-base: 17px; --text-card-title: 1.24rem; --text-lead-title: 1.66rem; --line-height: 1.88; }
-    [data-size="lg"]  { --text-base: 20px; --text-card-title: 1.32rem; --text-lead-title: 1.72rem; --line-height: 1.92; --btn-min-h: 44px; }
-    [data-size="xl"]  { --text-base: 24px; --text-card-title: 1.38rem; --text-lead-title: 1.65rem; --line-height: 1.95; --btn-min-h: 50px; }
-    [data-size="xxl"] { --text-base: 28px; --text-card-title: 1.36rem; --text-lead-title: 1.5rem;  --line-height: 1.98; --btn-min-h: 56px; }
-
-    /* 超大模式高對比強化 */
-    [data-size="xxl"][data-theme="light"] {
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --surface-soft: #F2F3F5;
-      --border: #A8B0BA;
-      --ink: #0B0D10;
-      --ink-body: #111418;
-      --ink-muted: #3A414A;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink-body);
-      font-family: var(--body-font);
-      font-size: var(--text-base);
-      line-height: var(--line-height);
-      letter-spacing: var(--letter-spacing);
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      color: inherit;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    /* 頁首 */
-    .masthead {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .masthead-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-family: var(--heading-font);
-      font-size: clamp(1.25rem, 2.3vw, 1.6rem);
-      font-weight: 900;
-      color: var(--ink);
-      letter-spacing: 0.04em;
-      line-height: 1.25;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-en {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .brand-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
-    }
-
-    .countdown-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-    }
-
-    .btn-pill {
-      min-height: var(--btn-min-h);
-      padding: 0 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.16s ease;
-    }
-
-    .btn-pill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* Aa 閱讀設定浮動面板 */
-    .settings-popover {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      width: min(350px, calc(100vw - 32px));
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      box-shadow: var(--shadow-lg);
-      padding: 18px;
-      display: none;
-      z-index: 80;
-    }
-
-    .settings-popover.open { display: block; }
-
-    .setting-group { margin-bottom: 16px; }
-    .setting-group:last-child { margin-bottom: 0; }
-
-    .setting-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .segmented {
-      display: grid;
-      gap: 6px;
-    }
-    .segmented.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .segmented.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .segmented.cols-5 { grid-template-columns: repeat(5, 1fr); }
-
-    .seg-btn {
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-align: center;
-      transition: all 0.15s;
-    }
-    .seg-btn:hover { border-color: var(--accent); }
-    .seg-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* 篩選工具列 */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 18px 0 10px;
-    }
-
-    .region-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      min-height: calc(var(--btn-min-h) - 4px);
-      padding: 4px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-
-    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
-    .tab-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
-    }
-
-    .filter-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-    }
-
-    .topic-active-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    }
-
-    .toggle-hide-read {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .toggle-hide-read.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* 分區標題 */
-    .section-block { margin-top: 22px; }
-    .section-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: 0.05em;
-    }
-
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--fresh);
-      box-shadow: 0 0 0 0 rgba(201, 59, 43, 0.55);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(201, 59, 43, 0.5); }
-      70% { box-shadow: 0 0 0 8px rgba(201, 59, 43, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(201, 59, 43, 0); }
-    }
-
-    /* 卡片網格 */
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 980px) {
-      .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 660px) {
-      .news-grid { grid-template-columns: 1fr; }
-    }
-
-    /* 特大改 2 欄，超大自動變單欄大字報 */
-    [data-size="xl"] .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 920px) {
-      [data-size="xl"] .news-grid { grid-template-columns: 1fr; }
-    }
-    [data-size="xxl"] .news-grid {
-      grid-template-columns: 1fr;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
-    }
-
-    .card.is-read {
-      opacity: 0.62;
-    }
-
-    /* 最新焦點橫跨兩欄 */
-    .card.is-lead {
-      grid-column: span 2;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-accent) 100%);
-      border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
-      padding: 26px 28px;
-    }
-    @media (max-width: 660px) {
-      .card.is-lead { grid-column: span 1; padding: 20px 22px; }
-    }
-    [data-size="xl"] .card.is-lead,
-    [data-size="xxl"] .card.is-lead {
-      grid-column: span 1;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .country-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .flag-svg {
-      width: 22px;
-      height: 15px;
-      border-radius: 3px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
-      display: inline-block;
-      overflow: hidden;
-    }
-
-    .source-name {
-      font-weight: 500;
-      color: var(--ink-muted);
-      font-size: 0.8rem;
-    }
-
-    .card-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .fresh-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--fresh);
-      background: var(--fresh-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .cat-btn {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: none;
-      padding: 3px 9px;
-      border-radius: 6px;
-      transition: opacity 0.15s;
-    }
-    .cat-btn:hover { opacity: 0.8; }
-
-    .card-title {
-      margin: 0;
-      font-family: var(--heading-font);
-      font-size: var(--text-card-title);
-      font-weight: 800;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-    .card.is-lead .card-title {
-      font-size: var(--text-lead-title);
-    }
-
-    .card-hook {
-      margin: 0;
-      font-size: 0.94em;
-      color: var(--ink-body);
-      line-height: 1.78;
-      flex: 1;
-    }
-
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      flex-wrap: wrap;
-    }
-
-    .card-foot-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .read-toggle-mini {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-    }
-    .read-toggle-mini:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .open-cta {
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    /* 狀態提示（載入中 / 空狀態 / 錯誤） */
-    .status-box {
-      margin: 36px auto;
-      max-width: 680px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-    }
-
-    /* 深度導讀抽屜 */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 16, 22, 0.54);
-      backdrop-filter: blur(4px);
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(760px, 100vw);
-      background: var(--surface);
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: var(--shadow-lg);
-    }
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-progress-track {
-      height: 4px;
-      width: 100%;
-      background: var(--surface-soft);
-      flex-shrink: 0;
-    }
-    .drawer-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.1s linear;
-    }
-
-    .drawer-header {
-      padding: 14px 22px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-      background: var(--surface);
-    }
-
-    .drawer-jumps {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .drawer-jumps::-webkit-scrollbar { display: none; }
-
-    .jump-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-    .jump-pill:hover { border-color: var(--accent); color: var(--accent); }
-
-    .drawer-close {
-      min-width: 38px;
-      min-height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 1.05rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 26px 28px 40px;
-    }
-    @media (max-width: 600px) {
-      .drawer-body { padding: 20px 18px 34px; }
-    }
-
-    .drawer-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    .drawer-title {
-      margin: 0 0 18px;
-      font-family: var(--heading-font);
-      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
-      font-weight: 900;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-
-    .oneliner-box {
-      background: var(--surface-accent);
-      border-left: 4px solid var(--accent);
-      padding: 16px 18px;
-      border-radius: 0 12px 12px 0;
-      margin-bottom: 28px;
-    }
-
-    .oneliner-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      margin-bottom: 4px;
-    }
-
-    .module {
-      margin-bottom: 30px;
-      scroll-margin-top: 18px;
-    }
-
-    .module-title {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: var(--ink);
-      letter-spacing: 0.06em;
-      margin: 0 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .module-num {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .context-p {
-      margin: 0 0 16px;
-      color: var(--ink-body);
-    }
-    .context-p strong {
-      color: var(--ink);
-      font-weight: 800;
-      background: linear-gradient(transparent 66%, color-mix(in srgb, var(--accent) 18%, transparent) 66%);
-      padding: 0 2px;
-    }
-
-    .glossary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-    }
-
-    .glossary-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .glossary-term {
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .glossary-desc {
-      font-size: 0.9em;
-      color: var(--ink-body);
-      margin: 0;
-    }
-
-    .impact-box {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .pro-con-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 620px) {
-      .pro-con-grid { grid-template-columns: 1fr; }
-    }
-    [data-size="xxl"] .pro-con-grid { grid-template-columns: 1fr; }
-
-    .pro-card {
-      background: var(--pro-bg);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .pro-card h4 { margin: 0 0 6px; color: var(--pro-ink); font-size: 0.86rem; }
-
-    .con-card {
-      background: var(--con-bg);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .con-card h4 { margin: 0 0 6px; color: var(--con-ink); font-size: 0.86rem; }
-
-    .watch-box {
-      border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 0.92em;
-    }
-
-    .qa-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .qa-q {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-soft);
-      border: none;
-      padding: 14px 16px;
-      font-weight: 700;
-      font-size: 0.94em;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .qa-a {
-      padding: 14px 16px;
-      display: none;
-      border-top: 1px solid var(--border);
-      font-size: 0.93em;
-    }
-    .qa-item.open .qa-a { display: block; }
-
-    .drawer-extra-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
-
-    .source-link {
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .source-link:hover { color: var(--accent); text-decoration: underline; }
-
-    /* 抽屜底部固定列（含免費語音朗讀） */
-    .drawer-footer {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .tts-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-btn {
-      min-height: var(--btn-min-h);
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-soft);
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .nav-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* 頁尾與 JSON 檢視彈窗 */
-    .site-footer {
-      margin-top: 52px;
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--ink-muted);
-      text-decoration: underline;
-      font-size: 0.82rem;
-    }
-    .link-btn:hover { color: var(--accent); }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 14, 20, 0.6);
-      z-index: 120;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      width: min(820px, 100%);
-      max-height: 82vh;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 800;
-    }
-    .modal-pre {
-      margin: 0;
-      padding: 18px;
-      overflow: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      background: var(--surface-soft);
-      color: var(--ink);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--ink);
-      color: var(--bg);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 150;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
-</head>
-<body>
-
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <div class="brand">
-        <h1 class="brand-title">
-          公共媒體世界報
-          <span class="brand-en">Global Public Daily</span>
-        </h1>
-        <div class="brand-meta">
-          <span id="editionDate">載入今日版次中…</span>
-          <span class="countdown-pill" id="countdownPill" title="每日早上 06:00 自動歸零更新">⏳ 計算更新倒數…</span>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button class="btn-pill" id="elderToggleBtn" type="button" aria-pressed="false">
-          🔍 長輩大字
-        </button>
-        <button class="btn-pill" id="settingsToggleBtn" type="button" aria-expanded="false">
-          Aa 閱讀設定
-        </button>
-
-        <div class="settings-popover" id="settingsPopover" role="dialog" aria-label="閱讀設定">
-          <div class="setting-group">
-            <div class="setting-label"><span>字體風格</span></div>
-            <div class="segmented cols-3" data-setting="font">
-              <button class="seg-btn" data-val="sans" type="button">思源黑體</button>
-              <button class="seg-btn" data-val="editorial" type="button">報刊混搭</button>
-              <button class="seg-btn" data-val="kai" type="button">霞鶩文楷</button>
-            </div>
-          </div>
-          <div class="setting-group">
-            <div class="setting-label"><span>字級大小</span><span id="sizePxHint">17px</span></div>
-            <div class="segmented cols-5" data-setting="size">
-              <button class="seg-btn" data-val="sm" type="button">小</button>
-              <button class="seg-btn" data-val="md" type="button">標準</button>
-              <button class="seg-btn" data-val="lg" type="button">大</button>
-              <button class="seg-btn" data-val="xl" type="button">特大</button>
-              <button class="seg-btn" data-val="xxl" type="button">超大</button>
-            </div>
-          </div>
-          <div class="setting-group">
-            <div class="setting-label"><span>畫面色彩</span></div>
-            <div class="segmented cols-2" data-setting="theme">
-              <button class="seg-btn" data-val="light" type="button">☀️ 淺色紙本</button>
-              <button class="seg-btn" data-val="dark" type="button">🌙 夜間深色</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="filter-bar" aria-label="區域與篩選">
-      <div class="region-tabs" id="regionTabs"></div>
-      <div class="filter-right">
-        <span id="topicChipWrap"></span>
-        <span id="readProgressText">已讀 0 / 0</span>
-        <button class="toggle-hide-read" id="hideReadBtn" type="button">隱藏已讀</button>
-      </div>
-    </section>
-
-    <div id="contentRoot">
-      <div class="status-box">正在讀取今日各國公共媒體導讀…</div>
-    </div>
-  </main>
-
-  <footer class="container site-footer">
-    <div>
-      <strong>公共媒體世界報｜Global Public Daily</strong><br />
-      每日一次自各國公共媒體公開 RSS 提煉客觀事實並補充背景脈絡，不轉載原文與新聞照片；詳情請點擊各則導讀底部的查證原文連結。
-    </div>
-    <div class="footer-links">
-      <button class="link-btn" id="viewTodayJsonBtn" type="button">檢視今日資料 (today.json)</button>
-      <button class="link-btn" id="viewSourcesJsonBtn" type="button">檢視媒體名冊 (sources.json)</button>
-    </div>
-  </footer>
-
-  <!-- 深度導讀抽屜 -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="briefingDrawer" aria-hidden="true">
-    <div class="drawer-progress-track">
-      <div class="drawer-progress-fill" id="drawerProgressFill"></div>
-    </div>
-    <div class="drawer-header">
-      <div class="drawer-jumps">
-        <button class="jump-pill" data-jump="mod-oneliner" type="button">重點</button>
-        <button class="jump-pill" data-jump="mod-context" type="button">脈絡</button>
-        <button class="jump-pill" data-jump="mod-glossary" type="button">辭典</button>
-        <button class="jump-pill" data-jump="mod-perspectives" type="button">觀點</button>
-        <button class="jump-pill" data-jump="mod-qa" type="button">問答</button>
-      </div>
-      <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="關閉導讀">✕</button>
-    </div>
-    <div class="drawer-body" id="drawerBody"></div>
-    <div class="drawer-footer">
-      <button class="nav-btn" id="prevStoryBtn" type="button">← 較新</button>
-      <div class="tts-controls">
-        <button class="nav-btn primary" id="ttsPlayBtn" type="button">▶ 朗讀導讀</button>
-        <button class="nav-btn" id="ttsRateBtn" type="button" title="切換語速">1.0x</button>
-      </div>
-      <button class="nav-btn" id="nextStoryBtn" type="button">較舊 →</button>
-    </div>
-  </aside>
-
-  <!-- JSON 檢視視窗 -->
-  <div class="modal-overlay" id="jsonModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <span id="jsonModalTitle">JSON</span>
-        <button class="drawer-close" id="jsonModalClose" type="button">✕</button>
-      </div>
-      <pre class="modal-pre" id="jsonModalContent"></pre>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // 20 國精簡 SVG 國旗（跨 Windows / Mac / 手機一致清晰）
-    const FLAGS = {
-      JP: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#BC002D"/></svg>',
-      TW: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="2.7" fill="#fff"/></svg>',
-      KR: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="4.5" fill="#CD2E3A"/><path d="M10.5 10a4.5 4.5 0 0 0 9 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 0-4.5 0z" fill="#0047A0"/><path d="M5 5l3-2M22 3l3 2M5 15l3 2M22 17l3-2" stroke="#111" stroke-width="1.3"/></svg>',
-      AU: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><rect width="14" height="9" fill="#012169"/><path d="M0 0l14 9M14 0L0 9" stroke="#fff" stroke-width="1.6"/><path d="M7 0v9M0 4.5h14" stroke="#fff" stroke-width="2.6"/><path d="M7 0v9M0 4.5h14" stroke="#C8102E" stroke-width="1.4"/><circle cx="22" cy="6" r="1.1" fill="#fff"/><circle cx="25" cy="10" r="1.1" fill="#fff"/><circle cx="21" cy="14" r="1.1" fill="#fff"/><circle cx="8" cy="14.5" r="1.6" fill="#fff"/></svg>',
-      NZ: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l14 9M14 0L0 9" stroke="#fff" stroke-width="1.6"/><path d="M7 0v9M0 4.5h14" stroke="#fff" stroke-width="2.6"/><path d="M7 0v9M0 4.5h14" stroke="#C8102E" stroke-width="1.4"/><circle cx="22" cy="5.5" r="1.2" fill="#C8102E" stroke="#fff" stroke-width=".5"/><circle cx="25" cy="9.5" r="1.2" fill="#C8102E" stroke="#fff" stroke-width=".5"/><circle cx="22" cy="14.5" r="1.3" fill="#C8102E" stroke="#fff" stroke-width=".5"/></svg>',
-      SG: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7.5" cy="5" r="3.2" fill="#fff"/><circle cx="8.8" cy="5" r="2.8" fill="#EF3340"/></svg>',
-      GB: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="5.5"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.2"/></svg>',
-      DE: '<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#111"/><rect y="6.7" width="30" height="6.7" fill="#DD0000"/><rect y="13.3" width="30" height="6.7" fill="#FFCE00"/></svg>',
-      FR: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ED2939"/></svg>',
-      CH: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#D52B1E"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/></svg>',
-      NL: '<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#AE1C28"/><rect y="6.7" width="30" height="6.7" fill="#fff"/><rect y="13.3" width="30" height="6.7" fill="#21468B"/></svg>',
-      SE: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006AA7"/><rect x="9" width="4" height="20" fill="#FECC00"/><rect y="8" width="30" height="4" fill="#FECC00"/></svg>',
-      NO: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#BA0C2F"/><rect x="8" width="6" height="20" fill="#fff"/><rect y="7" width="30" height="6" fill="#fff"/><rect x="9.5" width="3" height="20" fill="#00205B"/><rect y="8.5" width="30" height="3" fill="#00205B"/></svg>',
-      FI: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="9" width="4.5" height="20" fill="#003580"/><rect y="7.8" width="30" height="4.5" fill="#003580"/></svg>',
-      DK: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#C60C30"/><rect x="9" width="3.5" height="20" fill="#fff"/><rect y="8.2" width="30" height="3.5" fill="#fff"/></svg>',
-      IE: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#169B62"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#FF883E"/></svg>',
-      ES: '<svg viewBox="0 0 30 20"><rect width="30" height="5" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><rect y="15" width="30" height="5" fill="#AA151B"/></svg>',
-      US: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30M0 19.5h30" stroke="#B22234" stroke-width="1.6"/><rect width="13" height="10.8" fill="#3C3B6E"/></svg>',
-      CA: '<svg viewBox="0 0 30 20"><rect width="7.5" height="20" fill="#D80621"/><rect x="7.5" width="15" height="20" fill="#fff"/><rect x="22.5" width="7.5" height="20" fill="#D80621"/><path d="M15 4.5l1.5 4 2.5-.8-.8 2.5 2 1.2-2.6 1 .5 1.8-2.6-.5v2.3h-1v-2.3l-2.6.5.5-1.8-2.6-1 2-1.2-.8-2.5 2.5.8z" fill="#D80621"/></svg>',
-      ZA: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#E03C31"/><rect y="10" width="30" height="10" fill="#001489"/><path d="M0 0l12 10L0 20" fill="#000"/><path d="M0 2l10 8-10 8" fill="none" stroke="#FFB81C" stroke-width="2"/><path d="M0 0l13 10H30" fill="none" stroke="#007749" stroke-width="4.2"/><path d="M0 20l13-10" fill="none" stroke="#007749" stroke-width="4.2"/></svg>'
-    };
-
-    const SIZE_PX_MAP = { sm: '15px', md: '17px', lg: '20px', xl: '24px', xxl: '28px（大字報）' };
-    const TTS_RATES = [0.85, 1.0, 1.2];
-
-    const state = {
-      todayData: null,
-      region: '全部',
-      topic: null,
-      hideRead: false,
-      readIds: new Set(),
-      filteredItems: [],
-      activeIndex: -1,
-      prevNonElderSize: localStorage.getItem('gpd_prev_size') || 'md',
-      ttsRateIdx: 1,
-      ttsSpeaking: false,
-    };
-
-    const $ = (sel) => document.querySelector(sel);
-
-    function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatBold(str = '') {
-      return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function flagHtml(code) {
-      const svg = FLAGS[code] || `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#184E77"/><text x="15" y="13.5" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${escapeHtml(code || 'GL')}</text></svg>`;
-      return `<span class="flag-svg" aria-hidden="true">${svg}</span>`;
-    }
-
-    function showToast(msg) {
-      const t = $('#toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
-    }
-
-    function isFresh(isoStr) {
-      const ms = Date.now() - new Date(isoStr).getTime();
-      return ms >= 0 && ms <= 3 * 3600 * 1000;
-    }
-
-    function relativeTime(isoStr) {
-      const diffMin = Math.max(1, Math.floor((Date.now() - new Date(isoStr).getTime()) / 60000));
-      if (diffMin < 60) return `${diffMin} 分鐘前`;
-      const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return `${diffHr} 小時前`;
-      return new Intl.DateTimeFormat('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(isoStr));
-    }
-
-    // 偏好設定載入與儲存
-    function applyPref(key, val) {
-      document.documentElement.setAttribute(`data-${key}`, val);
-      localStorage.setItem(`gpd_${key}`, val);
-
-      document.querySelectorAll(`[data-setting="${key}"] .seg-btn`).forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.val === val);
-      });
-
-      if (key === 'size') {
-        $('#sizePxHint').textContent = SIZE_PX_MAP[val] || val;
-        const isElder = val === 'xxl';
-        $('#elderToggleBtn').classList.toggle('active', isElder);
-        $('#elderToggleBtn').setAttribute('aria-pressed', String(isElder));
-        if (!isElder) {
-          state.prevNonElderSize = val;
-          localStorage.setItem('gpd_prev_size', val);
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>公共媒體世界報｜Global Public Daily</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --surface-soft: #f0ede6;
+        --surface-accent: #eef4f8;
+        --border: #e2ddd3;
+        --border-strong: #c9c2b5;
+        --ink: #1f2328;
+        --ink-body: #252a30;
+        --ink-muted: #59616b;
+        --ink-faint: #7e8691;
+        --accent: #184e77;
+        --accent-soft: rgba(24, 78, 119, 0.1);
+        --fresh: #c93b2b;
+        --fresh-soft: rgba(201, 59, 43, 0.11);
+        --pro-bg: #ecf6f0;
+        --pro-ink: #185a37;
+        --con-bg: #fdf1ee;
+        --con-ink: #8e2b1e;
+        --shadow: 0 2px 10px rgba(20, 24, 31, 0.05);
+        --shadow-lg: 0 18px 48px rgba(15, 20, 28, 0.16);
+
+        --font-sans:
+          "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+        --font-kai: "LXGW WenKai TC", "BiauKai", "DFKai-SB", serif;
+
+        --body-font: var(--font-sans);
+        --heading-font: var(--font-sans);
+
+        --text-base: 17px;
+        --text-card-title: 1.24rem;
+        --text-lead-title: 1.65rem;
+        --line-height: 1.88;
+        --letter-spacing: 0.035em;
+        --radius: 14px;
+        --btn-min-h: 40px;
+      }
+
+      [data-theme="dark"] {
+        --bg: #121519;
+        --surface: #1a1f26;
+        --surface-soft: #222933;
+        --surface-accent: #1c2b38;
+        --border: #2c3440;
+        --border-strong: #414d5e;
+        --ink: #f2f4f7;
+        --ink-body: #e2e7ee;
+        --ink-muted: #a4b0be;
+        --ink-faint: #7d8998;
+        --accent: #6bb4e8;
+        --accent-soft: rgba(107, 180, 232, 0.14);
+        --fresh: #f26b5b;
+        --fresh-soft: rgba(242, 107, 91, 0.16);
+        --pro-bg: #152b20;
+        --pro-ink: #7fd4a3;
+        --con-bg: #311a18;
+        --con-ink: #f4978c;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      /* 字體風格 */
+      [data-font="sans"] {
+        --body-font: var(--font-sans);
+        --heading-font: var(--font-sans);
+      }
+      [data-font="editorial"] {
+        --body-font: var(--font-sans);
+        --heading-font: var(--font-serif);
+      }
+      [data-font="kai"] {
+        --body-font: var(--font-kai);
+        --heading-font: var(--font-kai);
+      }
+
+      /* 五段字級（含長輩特大與超大模式） */
+      [data-size="sm"] {
+        --text-base: 15px;
+        --text-card-title: 1.12rem;
+        --text-lead-title: 1.48rem;
+        --line-height: 1.8;
+      }
+      [data-size="md"] {
+        --text-base: 17px;
+        --text-card-title: 1.24rem;
+        --text-lead-title: 1.66rem;
+        --line-height: 1.88;
+      }
+      [data-size="lg"] {
+        --text-base: 20px;
+        --text-card-title: 1.32rem;
+        --text-lead-title: 1.72rem;
+        --line-height: 1.92;
+        --btn-min-h: 44px;
+      }
+      [data-size="xl"] {
+        --text-base: 24px;
+        --text-card-title: 1.38rem;
+        --text-lead-title: 1.65rem;
+        --line-height: 1.95;
+        --btn-min-h: 50px;
+      }
+      [data-size="xxl"] {
+        --text-base: 28px;
+        --text-card-title: 1.36rem;
+        --text-lead-title: 1.5rem;
+        --line-height: 1.98;
+        --btn-min-h: 56px;
+      }
+
+      /* 超大模式高對比強化 */
+      [data-size="xxl"][data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #f2f3f5;
+        --border: #a8b0ba;
+        --ink: #0b0d10;
+        --ink-body: #111418;
+        --ink-muted: #3a414a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink-body);
+        font-family: var(--body-font);
+        font-size: var(--text-base);
+        line-height: var(--line-height);
+        letter-spacing: var(--letter-spacing);
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        color: inherit;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* 頁首 */
+      .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .masthead-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-family: var(--heading-font);
+        font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+        font-weight: 900;
+        color: var(--ink);
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .brand-en {
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .brand-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        line-height: 1.4;
+      }
+
+      .countdown-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.78rem;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+      }
+
+      .btn-pill {
+        min-height: var(--btn-min-h);
+        padding: 0 15px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: all 0.16s ease;
+      }
+
+      .btn-pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .btn-pill.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      /* Aa 閱讀設定浮動面板 */
+      .settings-popover {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(350px, calc(100vw - 32px));
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+        padding: 18px;
+        display: none;
+        z-index: 80;
+      }
+
+      .settings-popover.open {
+        display: block;
+      }
+
+      .setting-group {
+        margin-bottom: 16px;
+      }
+      .setting-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .setting-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .segmented {
+        display: grid;
+        gap: 6px;
+      }
+      .segmented.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .segmented.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .segmented.cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .seg-btn {
+        padding: 8px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--ink-body);
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.15s;
+      }
+      .seg-btn:hover {
+        border-color: var(--accent);
+      }
+      .seg-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      /* 篩選工具列 */
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 18px 0 10px;
+      }
+
+      .region-tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        min-height: calc(var(--btn-min-h) - 4px);
+        padding: 4px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink-muted);
+        font-size: 0.86rem;
+        font-weight: 600;
+        transition: all 0.15s;
+      }
+
+      .tab-btn:hover {
+        border-color: var(--accent);
+        color: var(--ink);
+      }
+      .tab-btn.active {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+
+      .filter-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .topic-active-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      }
+
+      .toggle-hide-read {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+      .toggle-hide-read.active {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      /* 分區標題 */
+      .section-block {
+        margin-top: 22px;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--border);
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: 0.05em;
+      }
+
+      .pulse-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--fresh);
+        box-shadow: 0 0 0 0 rgba(201, 59, 43, 0.55);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(201, 59, 43, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(201, 59, 43, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(201, 59, 43, 0);
         }
       }
-    }
 
-    function initPrefs() {
-      applyPref('theme', localStorage.getItem('gpd_theme') || 'light');
-      applyPref('font', localStorage.getItem('gpd_font') || 'sans');
-      applyPref('size', localStorage.getItem('gpd_size') || 'md');
-    }
-
-    function getReadStorageKey() {
-      const stamp = state.todayData?.updatedAt?.slice(0, 10) || 'today';
-      return `gpd_read_${stamp}`;
-    }
-
-    function loadReadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(getReadStorageKey()) || '[]');
-        state.readIds = new Set(saved);
-      } catch {
-        state.readIds = new Set();
+      /* 卡片網格 */
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
       }
-    }
 
-    function saveReadState() {
-      localStorage.setItem(getReadStorageKey(), JSON.stringify([...state.readIds]));
-    }
-
-    function toggleRead(id, forceTrue = false) {
-      if (forceTrue) {
-        if (state.readIds.has(id)) return;
-        state.readIds.add(id);
-      } else {
-        if (state.readIds.has(id)) state.readIds.delete(id);
-        else state.readIds.add(id);
+      @media (max-width: 980px) {
+        .news-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
-      saveReadState();
-      renderBoard();
-    }
+      @media (max-width: 660px) {
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+      }
 
-    // 倒數計時（每天早上 06:00 歸零感）
-    function startCountdown() {
-      const update = () => {
-        const target = state.todayData?.nextUpdateAt
-          ? new Date(state.todayData.nextUpdateAt)
-          : new Date(Date.now() + 8 * 3600 * 1000);
-        const diff = Math.max(0, target.getTime() - Date.now());
-        const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
-        const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        $('#countdownPill').textContent = diff === 0
-          ? '⏳ 正在等待新版更新'
-          : `⏳ 距離明日更新 ${hrs}:${mins}:${secs}`;
+      /* 特大改 2 欄，超大自動變單欄大字報 */
+      [data-size="xl"] .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (max-width: 920px) {
+        [data-size="xl"] .news-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      [data-size="xxl"] .news-grid {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition:
+          transform 0.16s ease,
+          border-color 0.16s ease,
+          box-shadow 0.16s ease,
+          opacity 0.2s ease;
+        position: relative;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+      }
+
+      .card.is-read {
+        opacity: 0.62;
+      }
+
+      /* 最新焦點橫跨兩欄 */
+      .card.is-lead {
+        grid-column: span 2;
+        background: linear-gradient(
+          135deg,
+          var(--surface) 0%,
+          var(--surface-accent) 100%
+        );
+        border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+        padding: 26px 28px;
+      }
+      @media (max-width: 660px) {
+        .card.is-lead {
+          grid-column: span 1;
+          padding: 20px 22px;
+        }
+      }
+      [data-size="xl"] .card.is-lead,
+      [data-size="xxl"] .card.is-lead {
+        grid-column: span 1;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .country-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .flag-svg {
+        width: 22px;
+        height: 15px;
+        border-radius: 3px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        flex-shrink: 0;
+        display: inline-block;
+        overflow: hidden;
+      }
+
+      .source-name {
+        font-weight: 500;
+        color: var(--ink-muted);
+        font-size: 0.8rem;
+      }
+
+      .card-badges {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .fresh-tag {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--fresh);
+        background: var(--fresh-soft);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .cat-btn {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: none;
+        padding: 3px 9px;
+        border-radius: 6px;
+        transition: opacity 0.15s;
+      }
+      .cat-btn:hover {
+        opacity: 0.8;
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--heading-font);
+        font-size: var(--text-card-title);
+        font-weight: 800;
+        line-height: 1.45;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      .card.is-lead .card-title {
+        font-size: var(--text-lead-title);
+      }
+
+      .card-hook {
+        margin: 0;
+        font-size: 0.94em;
+        color: var(--ink-body);
+        line-height: 1.78;
+        flex: 1;
+      }
+
+      .card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        flex-wrap: wrap;
+      }
+
+      .card-foot-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .read-toggle-mini {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 0.76rem;
+        color: var(--ink-muted);
+      }
+      .read-toggle-mini:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .open-cta {
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      /* 狀態提示（載入中 / 空狀態 / 錯誤） */
+      .status-box {
+        margin: 36px auto;
+        max-width: 680px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        text-align: center;
+      }
+
+      /* 深度導讀抽屜 */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 16, 22, 0.54);
+        backdrop-filter: blur(4px);
+        z-index: 90;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+      .drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(760px, 100vw);
+        background: var(--surface);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: var(--shadow-lg);
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-progress-track {
+        height: 4px;
+        width: 100%;
+        background: var(--surface-soft);
+        flex-shrink: 0;
+      }
+      .drawer-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.1s linear;
+      }
+
+      .drawer-header {
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-shrink: 0;
+        background: var(--surface);
+      }
+
+      .drawer-jumps {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .drawer-jumps::-webkit-scrollbar {
+        display: none;
+      }
+
+      .jump-pill {
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+      .jump-pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .drawer-close {
+        min-width: 38px;
+        min-height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        font-size: 1.05rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 26px 28px 40px;
+      }
+      @media (max-width: 600px) {
+        .drawer-body {
+          padding: 20px 18px 34px;
+        }
+      }
+
+      .drawer-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+        margin-bottom: 12px;
+      }
+
+      .drawer-title {
+        margin: 0 0 18px;
+        font-family: var(--heading-font);
+        font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+        font-weight: 900;
+        line-height: 1.4;
+        color: var(--ink);
+      }
+
+      .oneliner-box {
+        background: var(--surface-accent);
+        border-left: 4px solid var(--accent);
+        padding: 16px 18px;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 28px;
+      }
+
+      .oneliner-label {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        margin-bottom: 4px;
+      }
+
+      .module {
+        margin-bottom: 30px;
+        scroll-margin-top: 18px;
+      }
+
+      .module-title {
+        font-size: 0.92rem;
+        font-weight: 900;
+        color: var(--ink);
+        letter-spacing: 0.06em;
+        margin: 0 0 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .module-num {
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+
+      .context-p {
+        margin: 0 0 16px;
+        color: var(--ink-body);
+      }
+      .context-p strong {
+        color: var(--ink);
+        font-weight: 800;
+        background: linear-gradient(
+          transparent 66%,
+          color-mix(in srgb, var(--accent) 18%, transparent) 66%
+        );
+        padding: 0 2px;
+      }
+
+      .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 12px;
+      }
+
+      .glossary-card {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .glossary-term {
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .glossary-desc {
+        font-size: 0.9em;
+        color: var(--ink-body);
+        margin: 0;
+      }
+
+      .impact-box {
+        background: var(--surface-soft);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .pro-con-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 620px) {
+        .pro-con-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      [data-size="xxl"] .pro-con-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pro-card {
+        background: var(--pro-bg);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .pro-card h4 {
+        margin: 0 0 6px;
+        color: var(--pro-ink);
+        font-size: 0.86rem;
+      }
+
+      .con-card {
+        background: var(--con-bg);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .con-card h4 {
+        margin: 0 0 6px;
+        color: var(--con-ink);
+        font-size: 0.86rem;
+      }
+
+      .watch-box {
+        border: 1px dashed var(--accent);
+        border-radius: 12px;
+        padding: 13px 16px;
+        font-size: 0.92em;
+      }
+
+      .qa-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .qa-q {
+        width: 100%;
+        text-align: left;
+        background: var(--surface-soft);
+        border: none;
+        padding: 14px 16px;
+        font-weight: 700;
+        font-size: 0.94em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .qa-a {
+        padding: 14px 16px;
+        display: none;
+        border-top: 1px solid var(--border);
+        font-size: 0.93em;
+      }
+      .qa-item.open .qa-a {
+        display: block;
+      }
+
+      .drawer-extra-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+      }
+
+      .source-link {
+        color: var(--ink-muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .source-link:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      /* 抽屜底部固定列（含免費語音朗讀） */
+      .drawer-footer {
+        padding: 12px 18px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+
+      .tts-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-btn {
+        min-height: var(--btn-min-h);
+        padding: 0 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-soft);
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .nav-btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      /* 頁尾與 JSON 檢視彈窗 */
+      .site-footer {
+        margin-top: 52px;
+        padding: 28px 0 44px;
+        border-top: 1px solid var(--border);
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .link-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--ink-muted);
+        text-decoration: underline;
+        font-size: 0.82rem;
+      }
+      .link-btn:hover {
+        color: var(--accent);
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 14, 20, 0.6);
+        z-index: 120;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-box {
+        width: min(820px, 100%);
+        max-height: 82vh;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .modal-head {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 800;
+      }
+      .modal-pre {
+        margin: 0;
+        padding: 18px;
+        overflow: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        background: var(--surface-soft);
+        color: var(--ink);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.2s ease;
+        z-index: 150;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <div class="brand">
+          <h1 class="brand-title">
+            公共媒體世界報
+            <span class="brand-en">Global Public Daily</span>
+          </h1>
+          <div class="brand-meta">
+            <span id="editionDate">載入今日版次中…</span>
+            <span
+              class="countdown-pill"
+              id="countdownPill"
+              title="每日早上 06:00 自動歸零更新"
+              >⏳ 計算更新倒數…</span
+            >
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="btn-pill"
+            id="elderToggleBtn"
+            type="button"
+            aria-pressed="false"
+          >
+            🔍 長輩大字
+          </button>
+          <button
+            class="btn-pill"
+            id="settingsToggleBtn"
+            type="button"
+            aria-expanded="false"
+          >
+            Aa 閱讀設定
+          </button>
+
+          <div
+            class="settings-popover"
+            id="settingsPopover"
+            role="dialog"
+            aria-label="閱讀設定"
+          >
+            <div class="setting-group">
+              <div class="setting-label"><span>字體風格</span></div>
+              <div class="segmented cols-3" data-setting="font">
+                <button class="seg-btn" data-val="sans" type="button">
+                  思源黑體
+                </button>
+                <button class="seg-btn" data-val="editorial" type="button">
+                  報刊混搭
+                </button>
+                <button class="seg-btn" data-val="kai" type="button">
+                  霞鶩文楷
+                </button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <div class="setting-label">
+                <span>字級大小</span><span id="sizePxHint">17px</span>
+              </div>
+              <div class="segmented cols-5" data-setting="size">
+                <button class="seg-btn" data-val="sm" type="button">小</button>
+                <button class="seg-btn" data-val="md" type="button">
+                  標準
+                </button>
+                <button class="seg-btn" data-val="lg" type="button">大</button>
+                <button class="seg-btn" data-val="xl" type="button">
+                  特大
+                </button>
+                <button class="seg-btn" data-val="xxl" type="button">
+                  超大
+                </button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <div class="setting-label"><span>畫面色彩</span></div>
+              <div class="segmented cols-2" data-setting="theme">
+                <button class="seg-btn" data-val="light" type="button">
+                  ☀️ 淺色紙本
+                </button>
+                <button class="seg-btn" data-val="dark" type="button">
+                  🌙 夜間深色
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="filter-bar" aria-label="區域與篩選">
+        <div class="region-tabs" id="regionTabs"></div>
+        <div class="filter-right">
+          <span id="topicChipWrap"></span>
+          <span id="readProgressText">已讀 0 / 0</span>
+          <button class="toggle-hide-read" id="hideReadBtn" type="button">
+            隱藏已讀
+          </button>
+        </div>
+      </section>
+
+      <div id="contentRoot">
+        <div class="status-box">正在讀取今日各國公共媒體導讀…</div>
+      </div>
+    </main>
+
+    <footer class="container site-footer">
+      <div>
+        <strong>公共媒體世界報｜Global Public Daily</strong><br />
+        每日一次自各國公共媒體公開 RSS
+        提煉客觀事實並補充背景脈絡，不轉載原文與新聞照片；詳情請點擊各則導讀底部的查證原文連結。
+      </div>
+      <div class="footer-links">
+        <button class="link-btn" id="viewTodayJsonBtn" type="button">
+          檢視今日資料 (today.json)
+        </button>
+        <button class="link-btn" id="viewSourcesJsonBtn" type="button">
+          檢視媒體名冊 (sources.json)
+        </button>
+      </div>
+    </footer>
+
+    <!-- 深度導讀抽屜 -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="briefingDrawer" aria-hidden="true">
+      <div class="drawer-progress-track">
+        <div class="drawer-progress-fill" id="drawerProgressFill"></div>
+      </div>
+      <div class="drawer-header">
+        <div class="drawer-jumps">
+          <button class="jump-pill" data-jump="mod-oneliner" type="button">
+            重點
+          </button>
+          <button class="jump-pill" data-jump="mod-context" type="button">
+            脈絡
+          </button>
+          <button class="jump-pill" data-jump="mod-glossary" type="button">
+            辭典
+          </button>
+          <button class="jump-pill" data-jump="mod-perspectives" type="button">
+            觀點
+          </button>
+          <button class="jump-pill" data-jump="mod-qa" type="button">
+            問答
+          </button>
+        </div>
+        <button
+          class="drawer-close"
+          id="drawerCloseBtn"
+          type="button"
+          aria-label="關閉導讀"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-footer">
+        <button class="nav-btn" id="prevStoryBtn" type="button">← 較新</button>
+        <div class="tts-controls">
+          <button class="nav-btn primary" id="ttsPlayBtn" type="button">
+            ▶ 朗讀導讀
+          </button>
+          <button
+            class="nav-btn"
+            id="ttsRateBtn"
+            type="button"
+            title="切換語速"
+          >
+            1.0x
+          </button>
+        </div>
+        <button class="nav-btn" id="nextStoryBtn" type="button">較舊 →</button>
+      </div>
+    </aside>
+
+    <!-- JSON 檢視視窗 -->
+    <div class="modal-overlay" id="jsonModal">
+      <div class="modal-box">
+        <div class="modal-head">
+          <span id="jsonModalTitle">JSON</span>
+          <button class="drawer-close" id="jsonModalClose" type="button">
+            ✕
+          </button>
+        </div>
+        <pre class="modal-pre" id="jsonModalContent"></pre>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // 20 國精簡 SVG 國旗（跨 Windows / Mac / 手機一致清晰）
+      const FLAGS = {
+        JP: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#BC002D"/></svg>',
+        TW: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="2.7" fill="#fff"/></svg>',
+        KR: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="4.5" fill="#CD2E3A"/><path d="M10.5 10a4.5 4.5 0 0 0 9 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 0-4.5 0z" fill="#0047A0"/><path d="M5 5l3-2M22 3l3 2M5 15l3 2M22 17l3-2" stroke="#111" stroke-width="1.3"/></svg>',
+        AU: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><rect width="14" height="9" fill="#012169"/><path d="M0 0l14 9M14 0L0 9" stroke="#fff" stroke-width="1.6"/><path d="M7 0v9M0 4.5h14" stroke="#fff" stroke-width="2.6"/><path d="M7 0v9M0 4.5h14" stroke="#C8102E" stroke-width="1.4"/><circle cx="22" cy="6" r="1.1" fill="#fff"/><circle cx="25" cy="10" r="1.1" fill="#fff"/><circle cx="21" cy="14" r="1.1" fill="#fff"/><circle cx="8" cy="14.5" r="1.6" fill="#fff"/></svg>',
+        NZ: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l14 9M14 0L0 9" stroke="#fff" stroke-width="1.6"/><path d="M7 0v9M0 4.5h14" stroke="#fff" stroke-width="2.6"/><path d="M7 0v9M0 4.5h14" stroke="#C8102E" stroke-width="1.4"/><circle cx="22" cy="5.5" r="1.2" fill="#C8102E" stroke="#fff" stroke-width=".5"/><circle cx="25" cy="9.5" r="1.2" fill="#C8102E" stroke="#fff" stroke-width=".5"/><circle cx="22" cy="14.5" r="1.3" fill="#C8102E" stroke="#fff" stroke-width=".5"/></svg>',
+        SG: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7.5" cy="5" r="3.2" fill="#fff"/><circle cx="8.8" cy="5" r="2.8" fill="#EF3340"/></svg>',
+        GB: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="5.5"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.2"/></svg>',
+        DE: '<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#111"/><rect y="6.7" width="30" height="6.7" fill="#DD0000"/><rect y="13.3" width="30" height="6.7" fill="#FFCE00"/></svg>',
+        FR: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ED2939"/></svg>',
+        CH: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#D52B1E"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/></svg>',
+        NL: '<svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#AE1C28"/><rect y="6.7" width="30" height="6.7" fill="#fff"/><rect y="13.3" width="30" height="6.7" fill="#21468B"/></svg>',
+        SE: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006AA7"/><rect x="9" width="4" height="20" fill="#FECC00"/><rect y="8" width="30" height="4" fill="#FECC00"/></svg>',
+        NO: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#BA0C2F"/><rect x="8" width="6" height="20" fill="#fff"/><rect y="7" width="30" height="6" fill="#fff"/><rect x="9.5" width="3" height="20" fill="#00205B"/><rect y="8.5" width="30" height="3" fill="#00205B"/></svg>',
+        FI: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="9" width="4.5" height="20" fill="#003580"/><rect y="7.8" width="30" height="4.5" fill="#003580"/></svg>',
+        DK: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#C60C30"/><rect x="9" width="3.5" height="20" fill="#fff"/><rect y="8.2" width="30" height="3.5" fill="#fff"/></svg>',
+        IE: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#169B62"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#FF883E"/></svg>',
+        ES: '<svg viewBox="0 0 30 20"><rect width="30" height="5" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><rect y="15" width="30" height="5" fill="#AA151B"/></svg>',
+        US: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30M0 19.5h30" stroke="#B22234" stroke-width="1.6"/><rect width="13" height="10.8" fill="#3C3B6E"/></svg>',
+        CA: '<svg viewBox="0 0 30 20"><rect width="7.5" height="20" fill="#D80621"/><rect x="7.5" width="15" height="20" fill="#fff"/><rect x="22.5" width="7.5" height="20" fill="#D80621"/><path d="M15 4.5l1.5 4 2.5-.8-.8 2.5 2 1.2-2.6 1 .5 1.8-2.6-.5v2.3h-1v-2.3l-2.6.5.5-1.8-2.6-1 2-1.2-.8-2.5 2.5.8z" fill="#D80621"/></svg>',
+        ZA: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#E03C31"/><rect y="10" width="30" height="10" fill="#001489"/><path d="M0 0l12 10L0 20" fill="#000"/><path d="M0 2l10 8-10 8" fill="none" stroke="#FFB81C" stroke-width="2"/><path d="M0 0l13 10H30" fill="none" stroke="#007749" stroke-width="4.2"/><path d="M0 20l13-10" fill="none" stroke="#007749" stroke-width="4.2"/></svg>',
       };
-      update();
-      setInterval(update, 1000);
-    }
 
-    function renderRegions() {
-      const items = state.todayData?.items || [];
-      const order = ['全部', '亞太', '歐洲', '美洲', '中東與非洲'];
-      const counts = { 全部: items.length };
-      items.forEach((it) => { counts[it.region] = (counts[it.region] || 0) + 1; });
+      const SIZE_PX_MAP = {
+        sm: "15px",
+        md: "17px",
+        lg: "20px",
+        xl: "24px",
+        xxl: "28px（大字報）",
+      };
+      const TTS_RATES = [0.85, 1.0, 1.2];
 
-      $('#regionTabs').innerHTML = order
-        .filter((r) => r === '全部' || counts[r] > 0)
-        .map((r) => `<button class="tab-btn ${state.region === r ? 'active' : ''}" data-region="${r}" type="button">${r} (${counts[r] || 0})</button>`)
-        .join('');
-    }
+      const state = {
+        todayData: null,
+        region: "全部",
+        topic: null,
+        hideRead: false,
+        readIds: new Set(),
+        filteredItems: [],
+        activeIndex: -1,
+        prevNonElderSize: localStorage.getItem("gpd_prev_size") || "md",
+        ttsRateIdx: 1,
+        ttsSpeaking: false,
+      };
 
-    function createCardHtml(item, isLead) {
-      const read = state.readIds.has(item.id);
-      const fresh = isFresh(item.publishedAt);
-      return `
-        <article class="card ${isLead ? 'is-lead' : ''} ${read ? 'is-read' : ''}" data-id="${escapeHtml(item.id)}">
+      const $ = (sel) => document.querySelector(sel);
+
+      function escapeHtml(str = "") {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatBold(str = "") {
+        return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      }
+
+      function flagHtml(code) {
+        const svg =
+          FLAGS[code] ||
+          `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#184E77"/><text x="15" y="13.5" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${escapeHtml(code || "GL")}</text></svg>`;
+        return `<span class="flag-svg" aria-hidden="true">${svg}</span>`;
+      }
+
+      function showToast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      function isFresh(isoStr) {
+        const ms = Date.now() - new Date(isoStr).getTime();
+        return ms >= 0 && ms <= 3 * 3600 * 1000;
+      }
+
+      function relativeTime(isoStr) {
+        const diffMin = Math.max(
+          1,
+          Math.floor((Date.now() - new Date(isoStr).getTime()) / 60000),
+        );
+        if (diffMin < 60) return `${diffMin} 分鐘前`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `${diffHr} 小時前`;
+        return new Intl.DateTimeFormat("zh-TW", {
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date(isoStr));
+      }
+
+      // 偏好設定載入與儲存
+      function applyPref(key, val) {
+        document.documentElement.setAttribute(`data-${key}`, val);
+        localStorage.setItem(`gpd_${key}`, val);
+
+        document
+          .querySelectorAll(`[data-setting="${key}"] .seg-btn`)
+          .forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.val === val);
+          });
+
+        if (key === "size") {
+          $("#sizePxHint").textContent = SIZE_PX_MAP[val] || val;
+          const isElder = val === "xxl";
+          $("#elderToggleBtn").classList.toggle("active", isElder);
+          $("#elderToggleBtn").setAttribute("aria-pressed", String(isElder));
+          if (!isElder) {
+            state.prevNonElderSize = val;
+            localStorage.setItem("gpd_prev_size", val);
+          }
+        }
+      }
+
+      function initPrefs() {
+        applyPref("theme", localStorage.getItem("gpd_theme") || "light");
+        applyPref("font", localStorage.getItem("gpd_font") || "sans");
+        applyPref("size", localStorage.getItem("gpd_size") || "md");
+      }
+
+      function getReadStorageKey() {
+        const stamp = state.todayData?.updatedAt?.slice(0, 10) || "today";
+        return `gpd_read_${stamp}`;
+      }
+
+      function loadReadState() {
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem(getReadStorageKey()) || "[]",
+          );
+          state.readIds = new Set(saved);
+        } catch {
+          state.readIds = new Set();
+        }
+      }
+
+      function saveReadState() {
+        localStorage.setItem(
+          getReadStorageKey(),
+          JSON.stringify([...state.readIds]),
+        );
+      }
+
+      function toggleRead(id, forceTrue = false) {
+        if (forceTrue) {
+          if (state.readIds.has(id)) return;
+          state.readIds.add(id);
+        } else {
+          if (state.readIds.has(id)) state.readIds.delete(id);
+          else state.readIds.add(id);
+        }
+        saveReadState();
+        renderBoard();
+      }
+
+      // 倒數計時（每天早上 06:00 歸零感）
+      function startCountdown() {
+        const update = () => {
+          const target = state.todayData?.nextUpdateAt
+            ? new Date(state.todayData.nextUpdateAt)
+            : new Date(Date.now() + 8 * 3600 * 1000);
+          const diff = Math.max(0, target.getTime() - Date.now());
+          const hrs = String(Math.floor(diff / 3600000)).padStart(2, "0");
+          const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(
+            2,
+            "0",
+          );
+          const secs = String(Math.floor((diff % 60000) / 1000)).padStart(
+            2,
+            "0",
+          );
+          $("#countdownPill").textContent =
+            diff === 0
+              ? "⏳ 正在等待新版更新"
+              : `⏳ 距離明日更新 ${hrs}:${mins}:${secs}`;
+        };
+        update();
+        setInterval(update, 1000);
+      }
+
+      function renderRegions() {
+        const items = state.todayData?.items || [];
+        const order = ["全部", "亞太", "歐洲", "美洲", "中東與非洲"];
+        const counts = { 全部: items.length };
+        items.forEach((it) => {
+          counts[it.region] = (counts[it.region] || 0) + 1;
+        });
+
+        $("#regionTabs").innerHTML = order
+          .filter((r) => r === "全部" || counts[r] > 0)
+          .map(
+            (r) =>
+              `<button class="tab-btn ${state.region === r ? "active" : ""}" data-region="${r}" type="button">${r} (${counts[r] || 0})</button>`,
+          )
+          .join("");
+      }
+
+      function createCardHtml(item, isLead) {
+        const read = state.readIds.has(item.id);
+        const fresh = isFresh(item.publishedAt);
+        return `
+        <article class="card ${isLead ? "is-lead" : ""} ${read ? "is-read" : ""}" data-id="${escapeHtml(item.id)}">
           <div class="card-top">
             <div class="country-badge">
               ${flagHtml(item.code)}
@@ -1278,7 +1517,7 @@
               <span class="source-name">· ${escapeHtml(item.source)}</span>
             </div>
             <div class="card-badges">
-              ${fresh ? '<span class="fresh-tag">最新</span>' : ''}
+              ${fresh ? '<span class="fresh-tag">最新</span>' : ""}
               <button class="cat-btn" data-topic="${escapeHtml(item.category)}" type="button" title="篩選同主題新聞">${escapeHtml(item.category)}</button>
             </div>
           </div>
@@ -1287,121 +1526,130 @@
           <div class="card-foot">
             <span>${relativeTime(item.publishedAt)} · 約 ${item.readMinutes || 2} 分鐘</span>
             <div class="card-foot-right">
-              <button class="read-toggle-mini" data-toggle-read="${escapeHtml(item.id)}" type="button">${read ? '✓ 已讀' : '標記已讀'}</button>
+              <button class="read-toggle-mini" data-toggle-read="${escapeHtml(item.id)}" type="button">${read ? "✓ 已讀" : "標記已讀"}</button>
               <span class="open-cta">深度導讀 →</span>
             </div>
           </div>
         </article>
       `;
-    }
-
-    function renderBoard() {
-      const allItems = state.todayData?.items || [];
-      const readCount = allItems.filter((it) => state.readIds.has(it.id)).length;
-      $('#readProgressText').textContent = `已讀 ${readCount} / ${allItems.length}`;
-      $('#hideReadBtn').classList.toggle('active', state.hideRead);
-
-      $('#topicChipWrap').innerHTML = state.topic
-        ? `<button class="topic-active-chip" id="clearTopicBtn" type="button">主題：${escapeHtml(state.topic)} ✕</button>`
-        : '';
-
-      const filtered = allItems
-        .filter((it) => state.region === '全部' || it.region === state.region)
-        .filter((it) => !state.topic || it.category === state.topic)
-        .filter((it) => !state.hideRead || !state.readIds.has(it.id))
-        .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-
-      state.filteredItems = filtered;
-      const root = $('#contentRoot');
-
-      if (filtered.length === 0) {
-        root.innerHTML = `<div class="status-box"><strong>目前篩選條件下沒有未讀新聞</strong><p style="margin:8px 0 0;color:var(--ink-muted)">可以切換區域、清除主題標籤，或關閉「隱藏已讀」。</p></div>`;
-        return;
       }
 
-      const freshItems = filtered.filter((it) => isFresh(it.publishedAt));
-      const earlierItems = filtered.filter((it) => !isFresh(it.publishedAt));
+      function renderBoard() {
+        const allItems = state.todayData?.items || [];
+        const readCount = allItems.filter((it) =>
+          state.readIds.has(it.id),
+        ).length;
+        $("#readProgressText").textContent =
+          `已讀 ${readCount} / ${allItems.length}`;
+        $("#hideReadBtn").classList.toggle("active", state.hideRead);
 
-      let html = '';
-      if (freshItems.length > 0) {
-        html += `
+        $("#topicChipWrap").innerHTML = state.topic
+          ? `<button class="topic-active-chip" id="clearTopicBtn" type="button">主題：${escapeHtml(state.topic)} ✕</button>`
+          : "";
+
+        const filtered = allItems
+          .filter((it) => state.region === "全部" || it.region === state.region)
+          .filter((it) => !state.topic || it.category === state.topic)
+          .filter((it) => !state.hideRead || !state.readIds.has(it.id))
+          .sort(
+            (a, b) =>
+              new Date(b.publishedAt).getTime() -
+              new Date(a.publishedAt).getTime(),
+          );
+
+        state.filteredItems = filtered;
+        const root = $("#contentRoot");
+
+        if (filtered.length === 0) {
+          root.innerHTML = `<div class="status-box"><strong>目前篩選條件下沒有未讀新聞</strong><p style="margin:8px 0 0;color:var(--ink-muted)">可以切換區域、清除主題標籤，或關閉「隱藏已讀」。</p></div>`;
+          return;
+        }
+
+        const freshItems = filtered.filter((it) => isFresh(it.publishedAt));
+        const earlierItems = filtered.filter((it) => !isFresh(it.publishedAt));
+
+        let html = "";
+        if (freshItems.length > 0) {
+          html += `
           <section class="section-block">
             <div class="section-head"><span class="pulse-dot"></span><span>3 小時內最新（${freshItems.length}）</span></div>
-            <div class="news-grid">${freshItems.map((it, idx) => createCardHtml(it, idx === 0)).join('')}</div>
+            <div class="news-grid">${freshItems.map((it, idx) => createCardHtml(it, idx === 0)).join("")}</div>
           </section>
         `;
-      }
-      if (earlierItems.length > 0) {
-        const leadHere = freshItems.length === 0;
-        html += `
+        }
+        if (earlierItems.length > 0) {
+          const leadHere = freshItems.length === 0;
+          html += `
           <section class="section-block">
-            <div class="section-head"><span>${freshItems.length > 0 ? '今日稍早發布' : '今日最新發布'}（${earlierItems.length}）</span></div>
-            <div class="news-grid">${earlierItems.map((it, idx) => createCardHtml(it, leadHere && idx === 0)).join('')}</div>
+            <div class="section-head"><span>${freshItems.length > 0 ? "今日稍早發布" : "今日最新發布"}（${earlierItems.length}）</span></div>
+            <div class="news-grid">${earlierItems.map((it, idx) => createCardHtml(it, leadHere && idx === 0)).join("")}</div>
           </section>
         `;
+        }
+
+        root.innerHTML = html;
       }
 
-      root.innerHTML = html;
-    }
-
-    // 免費語音朗讀（Web Speech API，零後端成本）
-    function stopTTS() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      state.ttsSpeaking = false;
-      $('#ttsPlayBtn').textContent = '▶ 朗讀導讀';
-    }
-
-    function toggleTTS() {
-      if (!('speechSynthesis' in window)) {
-        showToast('此瀏覽器不支援語音朗讀功能');
-        return;
+      // 免費語音朗讀（Web Speech API，零後端成本）
+      function stopTTS() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        state.ttsSpeaking = false;
+        $("#ttsPlayBtn").textContent = "▶ 朗讀導讀";
       }
-      if (state.ttsSpeaking) {
+
+      function toggleTTS() {
+        if (!("speechSynthesis" in window)) {
+          showToast("此瀏覽器不支援語音朗讀功能");
+          return;
+        }
+        if (state.ttsSpeaking) {
+          stopTTS();
+          return;
+        }
+        const item = state.filteredItems[state.activeIndex];
+        if (!item) return;
+
+        const textParts = [
+          `${item.country}，${item.source}。${item.title}。`,
+          `重點摘要：${item.oneLiner}。`,
+          ...(item.context || []).map((p) => p.replace(/\*\*/g, "")),
+        ];
+        const utter = new SpeechSynthesisUtterance(textParts.join(" "));
+        utter.lang = "zh-TW";
+        utter.rate = TTS_RATES[state.ttsRateIdx];
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice =
+          voices.find((v) => /zh[-_]TW/i.test(v.lang)) ||
+          voices.find((v) => /^zh/i.test(v.lang));
+        if (zhVoice) utter.voice = zhVoice;
+
+        utter.onend = () => stopTTS();
+        utter.onerror = () => stopTTS();
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+        state.ttsSpeaking = true;
+        $("#ttsPlayBtn").textContent = "⏹ 停止朗讀";
+      }
+
+      // 開啟深度抽屜
+      function openDrawerById(id) {
+        const idx = state.filteredItems.findIndex((it) => it.id === id);
+        if (idx === -1) return;
+        openDrawerAtIndex(idx);
+      }
+
+      function openDrawerAtIndex(idx) {
         stopTTS();
-        return;
-      }
-      const item = state.filteredItems[state.activeIndex];
-      if (!item) return;
+        state.activeIndex = idx;
+        const item = state.filteredItems[idx];
+        if (!item) return;
 
-      const textParts = [
-        `${item.country}，${item.source}。${item.title}。`,
-        `重點摘要：${item.oneLiner}。`,
-        ...(item.context || []).map((p) => p.replace(/\*\*/g, '')),
-      ];
-      const utter = new SpeechSynthesisUtterance(textParts.join(' '));
-      utter.lang = 'zh-TW';
-      utter.rate = TTS_RATES[state.ttsRateIdx];
-      const voices = window.speechSynthesis.getVoices();
-      const zhVoice = voices.find((v) => /zh[-_]TW/i.test(v.lang)) || voices.find((v) => /^zh/i.test(v.lang));
-      if (zhVoice) utter.voice = zhVoice;
+        const body = $("#drawerBody");
+        body.scrollTop = 0;
+        $("#drawerProgressFill").style.width = "0%";
 
-      utter.onend = () => stopTTS();
-      utter.onerror = () => stopTTS();
-
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utter);
-      state.ttsSpeaking = true;
-      $('#ttsPlayBtn').textContent = '⏹ 停止朗讀';
-    }
-
-    // 開啟深度抽屜
-    function openDrawerById(id) {
-      const idx = state.filteredItems.findIndex((it) => it.id === id);
-      if (idx === -1) return;
-      openDrawerAtIndex(idx);
-    }
-
-    function openDrawerAtIndex(idx) {
-      stopTTS();
-      state.activeIndex = idx;
-      const item = state.filteredItems[idx];
-      if (!item) return;
-
-      const body = $('#drawerBody');
-      body.scrollTop = 0;
-      $('#drawerProgressFill').style.width = '0%';
-
-      body.innerHTML = `
+        body.innerHTML = `
         <div class="drawer-meta">
           ${flagHtml(item.code)}
           <strong>${escapeHtml(item.country)}</strong>
@@ -1418,45 +1666,53 @@
 
         <section class="module" id="mod-context">
           <h3 class="module-title"><span class="module-num">01</span>完整事件脈絡</h3>
-          ${(item.context || []).map((p) => `<p class="context-p">${formatBold(p)}</p>`).join('')}
+          ${(item.context || []).map((p) => `<p class="context-p">${formatBold(p)}</p>`).join("")}
         </section>
 
         <section class="module" id="mod-glossary">
           <h3 class="module-title"><span class="module-num">02</span>關鍵詞白話辭典</h3>
           <div class="glossary-grid">
-            ${(item.glossary || []).map((g) => `
+            ${(item.glossary || [])
+              .map(
+                (g) => `
               <div class="glossary-card">
                 <div class="glossary-term">${escapeHtml(g.term)}</div>
                 <p class="glossary-desc">${escapeHtml(g.desc)}</p>
               </div>
-            `).join('')}
+            `,
+              )
+              .join("")}
           </div>
         </section>
 
         <section class="module" id="mod-perspectives">
           <h3 class="module-title"><span class="module-num">03</span>影響與正反觀點</h3>
-          <div class="impact-box"><strong>核心影響：</strong>${escapeHtml(item.perspectives?.impact || '')}</div>
+          <div class="impact-box"><strong>核心影響：</strong>${escapeHtml(item.perspectives?.impact || "")}</div>
           <div class="pro-con-grid">
             <div class="pro-card">
               <h4>支持／正面觀點</h4>
-              <div>${escapeHtml(item.perspectives?.pro || '')}</div>
+              <div>${escapeHtml(item.perspectives?.pro || "")}</div>
             </div>
             <div class="con-card">
               <h4>反對／擔憂觀點</h4>
-              <div>${escapeHtml(item.perspectives?.con || '')}</div>
+              <div>${escapeHtml(item.perspectives?.con || "")}</div>
             </div>
           </div>
-          <div class="watch-box"><strong>🔭 後續觀察重點：</strong>${escapeHtml(item.perspectives?.watchNext || '')}</div>
+          <div class="watch-box"><strong>🔭 後續觀察重點：</strong>${escapeHtml(item.perspectives?.watchNext || "")}</div>
         </section>
 
         <section class="module" id="mod-qa">
           <h3 class="module-title"><span class="module-num">04</span>延伸快問快答</h3>
-          ${(item.qa || []).map((qa, i) => `
-            <div class="qa-item ${i === 0 ? 'open' : ''}">
+          ${(item.qa || [])
+            .map(
+              (qa, i) => `
+            <div class="qa-item ${i === 0 ? "open" : ""}">
               <button class="qa-q" type="button"><span>Q：${escapeHtml(qa.q)}</span><span>▾</span></button>
               <div class="qa-a">${escapeHtml(qa.a)}</div>
             </div>
-          `).join('')}
+          `,
+            )
+            .join("")}
         </section>
 
         <div class="drawer-extra-actions">
@@ -1467,204 +1723,237 @@
         </div>
       `;
 
-      $('#prevStoryBtn').disabled = idx <= 0;
-      $('#nextStoryBtn').disabled = idx >= state.filteredItems.length - 1;
-      $('#drawerBackdrop').classList.add('open');
-      $('#briefingDrawer').classList.add('open');
-      $('#briefingDrawer').setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
+        $("#prevStoryBtn").disabled = idx <= 0;
+        $("#nextStoryBtn").disabled = idx >= state.filteredItems.length - 1;
+        $("#drawerBackdrop").classList.add("open");
+        $("#briefingDrawer").classList.add("open");
+        $("#briefingDrawer").setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
 
-    function closeDrawer() {
-      stopTTS();
-      $('#drawerBackdrop').classList.remove('open');
-      $('#briefingDrawer').classList.remove('open');
-      $('#briefingDrawer').setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
+      function closeDrawer() {
+        stopTTS();
+        $("#drawerBackdrop").classList.remove("open");
+        $("#briefingDrawer").classList.remove("open");
+        $("#briefingDrawer").setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
 
-    // 載入外部 today.json
-    async function loadTodayData() {
-      try {
-        const res = await fetch(`./today.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        state.todayData = await res.json();
-        $('#editionDate').textContent = `${state.todayData.dateLabel || ''} · 共 ${state.todayData.items?.length || 0} 國`;
-        loadReadState();
-        renderRegions();
-        renderBoard();
-        startCountdown();
-      } catch (err) {
-        $('#contentRoot').innerHTML = `
+      // 載入外部 today.json
+      async function loadTodayData() {
+        try {
+          const res = await fetch(`./today.json?t=${Date.now()}`, {
+            cache: "no-store",
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.todayData = await res.json();
+          $("#editionDate").textContent =
+            `${state.todayData.dateLabel || ""} · 共 ${state.todayData.items?.length || 0} 國`;
+          loadReadState();
+          renderRegions();
+          renderBoard();
+          startCountdown();
+        } catch (err) {
+          $("#contentRoot").innerHTML = `
           <div class="status-box">
             <h3>無法讀取 today.json</h3>
             <p style="color:var(--ink-muted)">若是直接在本機雙擊 <code>index.html</code>，瀏覽器會因安全限制擋住本地檔案讀取。請部署至 <strong>GitHub Pages</strong>，或在本機終端機執行 <code>npx serve .</code> 後透過網址開啟。</p>
             <p style="font-size:0.8rem;color:var(--ink-faint)">錯誤訊息：${escapeHtml(err.message)}</p>
           </div>
         `;
+        }
       }
-    }
 
-    // 事件綁定
-    function bindEvents() {
-      $('#settingsToggleBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const pop = $('#settingsPopover');
-        const open = pop.classList.toggle('open');
-        $('#settingsToggleBtn').setAttribute('aria-expanded', String(open));
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#settingsPopover') && !e.target.closest('#settingsToggleBtn')) {
-          $('#settingsPopover').classList.remove('open');
-          $('#settingsToggleBtn').setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      document.querySelectorAll('[data-setting] .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.closest('[data-setting]').dataset.setting;
-          applyPref(key, btn.dataset.val);
-        });
-      });
-
-      $('#elderToggleBtn').addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-size');
-        if (current === 'xxl') {
-          applyPref('size', state.prevNonElderSize || 'md');
-          showToast('已恢復標準排版');
-        } else {
-          applyPref('size', 'xxl');
-          showToast('已開啟長輩大字報模式（28px 單欄高對比）');
-        }
-      });
-
-      $('#regionTabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-region]');
-        if (!btn) return;
-        state.region = btn.dataset.region;
-        renderRegions();
-        renderBoard();
-      });
-
-      $('#hideReadBtn').addEventListener('click', () => {
-        state.hideRead = !state.hideRead;
-        renderBoard();
-      });
-
-      $('#topicChipWrap').addEventListener('click', (e) => {
-        if (e.target.closest('#clearTopicBtn')) {
-          state.topic = null;
-          renderBoard();
-        }
-      });
-
-      $('#contentRoot').addEventListener('click', (e) => {
-        const catBtn = e.target.closest('[data-topic]');
-        if (catBtn) {
+      // 事件綁定
+      function bindEvents() {
+        $("#settingsToggleBtn").addEventListener("click", (e) => {
           e.stopPropagation();
-          state.topic = state.topic === catBtn.dataset.topic ? null : catBtn.dataset.topic;
-          renderBoard();
-          return;
-        }
-        const readBtn = e.target.closest('[data-toggle-read]');
-        if (readBtn) {
-          e.stopPropagation();
-          toggleRead(readBtn.dataset.toggleRead);
-          return;
-        }
-        const card = e.target.closest('.card[data-id]');
-        if (card) openDrawerById(card.dataset.id);
-      });
-
-      $('#drawerBackdrop').addEventListener('click', closeDrawer);
-      $('#drawerCloseBtn').addEventListener('click', closeDrawer);
-      $('#prevStoryBtn').addEventListener('click', () => { if (state.activeIndex > 0) openDrawerAtIndex(state.activeIndex - 1); });
-      $('#nextStoryBtn').addEventListener('click', () => { if (state.activeIndex < state.filteredItems.length - 1) openDrawerAtIndex(state.activeIndex + 1); });
-
-      document.querySelectorAll('[data-jump]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.jump);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const pop = $("#settingsPopover");
+          const open = pop.classList.toggle("open");
+          $("#settingsToggleBtn").setAttribute("aria-expanded", String(open));
         });
-      });
 
-      $('#drawerBody').addEventListener('click', async (e) => {
-        const qaBtn = e.target.closest('.qa-q');
-        if (qaBtn) {
-          qaBtn.closest('.qa-item').classList.toggle('open');
-          return;
-        }
-        if (e.target.closest('#copyContextBtn')) {
-          const item = state.filteredItems[state.activeIndex];
-          if (!item) return;
-          const payload = `【${item.country}｜${item.source}】${item.title}\n\n重點：${item.oneLiner}\n\n脈絡：\n${(item.context || []).map((p) => p.replace(/\*\*/g, '')).join('\n')}\n\n我想針對這則新聞繼續深入了解：`;
+        document.addEventListener("click", (e) => {
+          if (
+            !e.target.closest("#settingsPopover") &&
+            !e.target.closest("#settingsToggleBtn")
+          ) {
+            $("#settingsPopover").classList.remove("open");
+            $("#settingsToggleBtn").setAttribute("aria-expanded", "false");
+          }
+        });
+
+        document.querySelectorAll("[data-setting] .seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.closest("[data-setting]").dataset.setting;
+            applyPref(key, btn.dataset.val);
+          });
+        });
+
+        $("#elderToggleBtn").addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-size");
+          if (current === "xxl") {
+            applyPref("size", state.prevNonElderSize || "md");
+            showToast("已恢復標準排版");
+          } else {
+            applyPref("size", "xxl");
+            showToast("已開啟長輩大字報模式（28px 單欄高對比）");
+          }
+        });
+
+        $("#regionTabs").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-region]");
+          if (!btn) return;
+          state.region = btn.dataset.region;
+          renderRegions();
+          renderBoard();
+        });
+
+        $("#hideReadBtn").addEventListener("click", () => {
+          state.hideRead = !state.hideRead;
+          renderBoard();
+        });
+
+        $("#topicChipWrap").addEventListener("click", (e) => {
+          if (e.target.closest("#clearTopicBtn")) {
+            state.topic = null;
+            renderBoard();
+          }
+        });
+
+        $("#contentRoot").addEventListener("click", (e) => {
+          const catBtn = e.target.closest("[data-topic]");
+          if (catBtn) {
+            e.stopPropagation();
+            state.topic =
+              state.topic === catBtn.dataset.topic
+                ? null
+                : catBtn.dataset.topic;
+            renderBoard();
+            return;
+          }
+          const readBtn = e.target.closest("[data-toggle-read]");
+          if (readBtn) {
+            e.stopPropagation();
+            toggleRead(readBtn.dataset.toggleRead);
+            return;
+          }
+          const card = e.target.closest(".card[data-id]");
+          if (card) openDrawerById(card.dataset.id);
+        });
+
+        $("#drawerBackdrop").addEventListener("click", closeDrawer);
+        $("#drawerCloseBtn").addEventListener("click", closeDrawer);
+        $("#prevStoryBtn").addEventListener("click", () => {
+          if (state.activeIndex > 0) openDrawerAtIndex(state.activeIndex - 1);
+        });
+        $("#nextStoryBtn").addEventListener("click", () => {
+          if (state.activeIndex < state.filteredItems.length - 1)
+            openDrawerAtIndex(state.activeIndex + 1);
+        });
+
+        document.querySelectorAll("[data-jump]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.jump);
+            if (target)
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        $("#drawerBody").addEventListener("click", async (e) => {
+          const qaBtn = e.target.closest(".qa-q");
+          if (qaBtn) {
+            qaBtn.closest(".qa-item").classList.toggle("open");
+            return;
+          }
+          if (e.target.closest("#copyContextBtn")) {
+            const item = state.filteredItems[state.activeIndex];
+            if (!item) return;
+            const payload = `【${item.country}｜${item.source}】${item.title}\n\n重點：${item.oneLiner}\n\n脈絡：\n${(item.context || []).map((p) => p.replace(/\*\*/g, "")).join("\n")}\n\n我想針對這則新聞繼續深入了解：`;
+            try {
+              await navigator.clipboard.writeText(payload);
+              showToast("已複製新聞脈絡，可直接貼給 AI 追問");
+            } catch {
+              showToast("複製失敗，請手動選取文字");
+            }
+          }
+        });
+
+        // 抽屜滾動進度條＋滑過 85% 自動標記已讀
+        $("#drawerBody").addEventListener("scroll", (e) => {
+          const el = e.target;
+          const max = el.scrollHeight - el.clientHeight;
+          const pct =
+            max <= 0
+              ? 100
+              : Math.min(100, Math.round((el.scrollTop / max) * 100));
+          $("#drawerProgressFill").style.width = `${pct}%`;
+          if (pct >= 85 && state.activeIndex >= 0) {
+            const item = state.filteredItems[state.activeIndex];
+            if (item && !state.readIds.has(item.id)) {
+              toggleRead(item.id, true);
+            }
+          }
+        });
+
+        // 語音朗讀
+        $("#ttsPlayBtn").addEventListener("click", toggleTTS);
+        $("#ttsRateBtn").addEventListener("click", () => {
+          state.ttsRateIdx = (state.ttsRateIdx + 1) % TTS_RATES.length;
+          const rate = TTS_RATES[state.ttsRateIdx];
+          $("#ttsRateBtn").textContent =
+            `${rate.toFixed(rate === 1 ? 1 : 2).replace(/0$/, "")}x`;
+          if (state.ttsSpeaking) {
+            stopTTS();
+            toggleTTS();
+          }
+        });
+
+        // 鍵盤操作
+        document.addEventListener("keydown", (e) => {
+          if (!$("#briefingDrawer").classList.contains("open")) return;
+          if (e.key === "Escape") closeDrawer();
+          if (e.key === "ArrowLeft" && state.activeIndex > 0)
+            openDrawerAtIndex(state.activeIndex - 1);
+          if (
+            e.key === "ArrowRight" &&
+            state.activeIndex < state.filteredItems.length - 1
+          )
+            openDrawerAtIndex(state.activeIndex + 1);
+        });
+
+        // 頁尾 JSON 檢視
+        async function openJsonModal(title, url) {
+          $("#jsonModalTitle").textContent = title;
+          $("#jsonModalContent").textContent = "載入中…";
+          $("#jsonModal").classList.add("open");
           try {
-            await navigator.clipboard.writeText(payload);
-            showToast('已複製新聞脈絡，可直接貼給 AI 追問');
-          } catch {
-            showToast('複製失敗，請手動選取文字');
+            const res = await fetch(`${url}?t=${Date.now()}`);
+            const data = await res.json();
+            $("#jsonModalContent").textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            $("#jsonModalContent").textContent = `載入失敗：${err.message}`;
           }
         }
-      });
 
-      // 抽屜滾動進度條＋滑過 85% 自動標記已讀
-      $('#drawerBody').addEventListener('scroll', (e) => {
-        const el = e.target;
-        const max = el.scrollHeight - el.clientHeight;
-        const pct = max <= 0 ? 100 : Math.min(100, Math.round((el.scrollTop / max) * 100));
-        $('#drawerProgressFill').style.width = `${pct}%`;
-        if (pct >= 85 && state.activeIndex >= 0) {
-          const item = state.filteredItems[state.activeIndex];
-          if (item && !state.readIds.has(item.id)) {
-            toggleRead(item.id, true);
-          }
-        }
-      });
-
-      // 語音朗讀
-      $('#ttsPlayBtn').addEventListener('click', toggleTTS);
-      $('#ttsRateBtn').addEventListener('click', () => {
-        state.ttsRateIdx = (state.ttsRateIdx + 1) % TTS_RATES.length;
-        const rate = TTS_RATES[state.ttsRateIdx];
-        $('#ttsRateBtn').textContent = `${rate.toFixed(rate === 1 ? 1 : 2).replace(/0$/, '')}x`;
-        if (state.ttsSpeaking) {
-          stopTTS();
-          toggleTTS();
-        }
-      });
-
-      // 鍵盤操作
-      document.addEventListener('keydown', (e) => {
-        if (!$('#briefingDrawer').classList.contains('open')) return;
-        if (e.key === 'Escape') closeDrawer();
-        if (e.key === 'ArrowLeft' && state.activeIndex > 0) openDrawerAtIndex(state.activeIndex - 1);
-        if (e.key === 'ArrowRight' && state.activeIndex < state.filteredItems.length - 1) openDrawerAtIndex(state.activeIndex + 1);
-      });
-
-      // 頁尾 JSON 檢視
-      async function openJsonModal(title, url) {
-        $('#jsonModalTitle').textContent = title;
-        $('#jsonModalContent').textContent = '載入中…';
-        $('#jsonModal').classList.add('open');
-        try {
-          const res = await fetch(`${url}?t=${Date.now()}`);
-          const data = await res.json();
-          $('#jsonModalContent').textContent = JSON.stringify(data, null, 2);
-        } catch (err) {
-          $('#jsonModalContent').textContent = `載入失敗：${err.message}`;
-        }
+        $("#viewTodayJsonBtn").addEventListener("click", () =>
+          openJsonModal("today.json（每日唯一資料檔）", "./today.json"),
+        );
+        $("#viewSourcesJsonBtn").addEventListener("click", () =>
+          openJsonModal("sources.json（全球公共媒體名冊）", "./sources.json"),
+        );
+        $("#jsonModalClose").addEventListener("click", () =>
+          $("#jsonModal").classList.remove("open"),
+        );
+        $("#jsonModal").addEventListener("click", (e) => {
+          if (e.target.id === "jsonModal")
+            $("#jsonModal").classList.remove("open");
+        });
       }
 
-      $('#viewTodayJsonBtn').addEventListener('click', () => openJsonModal('today.json（每日唯一資料檔）', './today.json'));
-      $('#viewSourcesJsonBtn').addEventListener('click', () => openJsonModal('sources.json（全球公共媒體名冊）', './sources.json'));
-      $('#jsonModalClose').addEventListener('click', () => $('#jsonModal').classList.remove('open'));
-      $('#jsonModal').addEventListener('click', (e) => { if (e.target.id === 'jsonModal') $('#jsonModal').classList.remove('open'); });
-    }
-
-    initPrefs();
-    bindEvents();
-    loadTodayData();
-  </script>
-</body>
+      initPrefs();
+      bindEvents();
+      loadTodayData();
+    </script>
+  </body>
 </html>
